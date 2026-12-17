@@ -98,7 +98,9 @@ const documentSx = {
   color: 'text.primary',
   fontSize: '1.0625rem',
   lineHeight: 1.7,
-  overflowWrap: 'anywhere',
+  // Long words wrap only when they would overflow the line, so table columns
+  // keep whole words; links and code inside cells may still wrap anywhere.
+  overflowWrap: 'break-word',
   '& h2, & h3, & h4, & h5, & h6': { fontWeight: 600, lineHeight: 1.25, mt: 4, mb: 1.5, scrollMarginTop: '5rem' },
   '& h2': { fontSize: '1.75rem' },
   '& h3': { fontSize: '1.4rem' },
@@ -127,6 +129,7 @@ const documentSx = {
   '& table': { borderCollapse: 'collapse', width: '100%', fontSize: '0.95rem', lineHeight: 1.5 },
   '& th, & td': { p: '0.5rem', textAlign: 'left', verticalAlign: 'top', borderBottom: '1px solid', borderColor: 'divider' },
   '& th': { fontWeight: 600 },
+  '& th a, & td a, & th code, & td code': { overflowWrap: 'anywhere' },
   '& .table-striped tbody tr:nth-of-type(odd) > *': { bgcolor: 'rgba(0, 0, 0, 0.04)' },
   '& .table-border, & .table-border th, & .table-border td': { border: '1px solid', borderColor: 'divider' },
   '& .table-light, & .table-light > * > *': { bgcolor: '#f8f9fa' },
