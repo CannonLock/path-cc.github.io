@@ -100,7 +100,7 @@ async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 /** Calls `fn`, and once more after a short pause if it fails. */
-export async function withRetry<T>(fn: () => Promise<T>, delayMs = 1500): Promise<T> {
+export async function retryOnce<T>(fn: () => Promise<T>, delayMs = 1500): Promise<T> {
   try {
     return await fn();
   } catch {
@@ -245,7 +245,7 @@ export async function getNrpUsage(days: number, namespaceFilter: string): Promis
 /** OSPool use of NRP contributions over the past day, week and month. */
 export async function getUsageTotals(): Promise<UsageTotals> {
   const [day, week, month] = await Promise.all(
-    [1, 7, 30].map((days) => orNull(withRetry(() => getNrpUsage(days, OSPOOL_NAMESPACES))))
+    [1, 7, 30].map((days) => orNull(retryOnce(() => getNrpUsage(days, OSPOOL_NAMESPACES))))
   );
   return { day, week, month };
 }
@@ -253,7 +253,7 @@ export async function getUsageTotals(): Promise<UsageTotals> {
 /** Past-year NRP use of the LIGO and IceCube OSG namespaces. */
 export async function getOrgUsage(): Promise<OrgUsage> {
   const [ligo, icecube] = await Promise.all(
-    ['ligo', 'icecube'].map((org) => orNull(withRetry(() => getNrpUsage(365, `"osg-${org}"`))))
+    ['ligo', 'icecube'].map((org) => orNull(retryOnce(() => getNrpUsage(365, `"osg-${org}"`))))
   );
   return { ligo, icecube };
 }

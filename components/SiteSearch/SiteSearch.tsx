@@ -18,11 +18,9 @@ import {
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
-import { cleanTitle, isGuide, loadPagefind, sectionOf, type PagefindResultData } from './pagefind';
+import { cleanTitle, loadPagefind, sectionOf, type PagefindResultData } from './pagefind';
 
 const MAX_RESULTS = 8;
-/** How many of Pagefind's ranked results to fetch before the guides are moved up. */
-const CANDIDATES = 16;
 
 type Status = 'idle' | 'searching' | 'done' | 'unavailable';
 
@@ -45,10 +43,9 @@ function useSearch(term: string) {
         const pagefind = await loadPagefind();
         const search = await pagefind.debouncedSearch(query, {}, 200);
         if (!search || cancelled) return; // superseded by a newer term
-        const data = await Promise.all(search.results.slice(0, CANDIDATES).map((r) => r.data()));
+        const data = await Promise.all(search.results.slice(0, MAX_RESULTS).map((r) => r.data()));
         if (cancelled) return;
-        // Guides first, each group in Pagefind's own ranking order.
-        setResults([...data.filter((d) => isGuide(d.url)), ...data.filter((d) => !isGuide(d.url))].slice(0, MAX_RESULTS));
+        setResults(data);
         setStatus('done');
       } catch {
         if (!cancelled) setStatus('unavailable');

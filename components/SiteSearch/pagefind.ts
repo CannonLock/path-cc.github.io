@@ -42,31 +42,26 @@ export function loadPagefind(): Promise<Pagefind> {
   return instance;
 }
 
-/** True for the Campus Computing guides, which the result list puts first. */
-export function isGuide(url: string): boolean {
-  return url.replace(process.env.NEXT_PUBLIC_BASE_PATH ?? '', '').startsWith('/uw-research-computing/');
-}
-
 /** A page title without the site name Pagefind may have read from `<title>`. */
 export function cleanTitle(data: PagefindResultData): string {
-  return (data.meta.title || data.url).replace(/\s+[—–-]\s+Center for High Throughput Computing$/, '');
+  return (data.meta.title || data.url).replace(/\s+[—–-]\s+Partnership to Advance Throughput Computing$/, '');
 }
 
-/** "Campus Computing", "News", … from a result's path, for the result list. */
+/** "News", "Services", … from a result's path, for the result list. */
 export function sectionOf(url: string): string {
   const path = url.replace(process.env.NEXT_PUBLIC_BASE_PATH ?? '', '');
-  const [first, second] = path.split('/').filter(Boolean);
+  const [first] = path.split('/').filter(Boolean);
   if (!first) return 'Home';
-  if (first === 'uw-research-computing') return second === 'staff' ? 'Staff docs' : 'Campus Computing';
   const names: Record<string, string> = {
     news: 'News',
     spotlights: 'Spotlights',
     events: 'Events',
     presentations: 'Presentations',
-    people: 'People',
-    jobs: 'Open positions',
-    fellowships: 'Fellowships',
-    research: 'Research',
+    team: 'Team',
+    services: 'Services',
+    facility: 'PATh Facility',
+    GIL: 'GIL',
+    nairr: 'NAIRR',
   };
   return names[first] ?? first.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 }

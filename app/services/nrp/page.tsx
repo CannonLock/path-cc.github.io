@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { listingMetadata } from '@/utils/metadata';
-import { getOrgUsage, getProjectRows, getUsageTotals, orNull, withRetry, type NrpSnapshot } from './_lib/nrpData';
+import { getOrgUsage, getProjectRows, getUsageTotals, orNull, retryOnce, type NrpSnapshot } from './_lib/nrpData';
 import NrpView from './view';
 
 const DESCRIPTION =
@@ -15,7 +15,7 @@ export const metadata: Metadata = listingMetadata("NRP's Collaboration with PATh
  */
 async function getSnapshot(): Promise<NrpSnapshot> {
   const [projects, totals, orgs] = await Promise.all([
-    orNull(withRetry(getProjectRows)),
+    orNull(retryOnce(getProjectRows)),
     getUsageTotals(),
     getOrgUsage(),
   ]);

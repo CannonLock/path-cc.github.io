@@ -11,7 +11,7 @@ import {
   getOrgUsage,
   getProjectRows,
   getUsageTotals,
-  withRetry,
+  retryOnce,
   type NrpSnapshot,
   type ProjectRow,
   type ResourceUsage,
@@ -62,7 +62,7 @@ function pick(
  * with its date.
  */
 export default function NrpView({ snapshot }: { snapshot: NrpSnapshot }) {
-  const projects = useSWR('nrp-projects', () => withRetry(getProjectRows), SWR_OPTIONS);
+  const projects = useSWR('nrp-projects', () => retryOnce(getProjectRows), SWR_OPTIONS);
   const totals = useSWR('nrp-totals', getUsageTotals, SWR_OPTIONS);
   const orgs = useSWR('nrp-orgs', getOrgUsage, SWR_OPTIONS);
 

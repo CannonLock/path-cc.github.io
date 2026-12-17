@@ -15,7 +15,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { BRAND_RED } from '@/app/theme';
-import { getProjectOverview, withRetry, type InstitutionUsage, type ProjectRow } from '../_lib/nrpData';
+import { getProjectOverview, retryOnce, type InstitutionUsage, type ProjectRow } from '../_lib/nrpData';
 
 type ProjectDialogProps = {
   project: ProjectRow | null;
@@ -79,7 +79,7 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
 
   const { data, error } = useSWR(
     name ? ['nrp-project-overview', name] : null,
-    ([, projectName]) => withRetry(() => getProjectOverview(projectName)),
+    ([, projectName]) => retryOnce(() => getProjectOverview(projectName)),
     { revalidateOnFocus: false, shouldRetryOnError: false }
   );
 
