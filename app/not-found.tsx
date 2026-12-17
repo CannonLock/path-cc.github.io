@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container, Typography } from '@mui/material';
+import { pageTitle } from '@chtc/web-components/content';
+import { PATH_SITE } from '@/site.config';
 
 export const metadata: Metadata = {
-  title: '404 Not Found — PATh',
+  title: pageTitle('404 Not Found', PATH_SITE),
   description:
     'The page you were looking for was not found on the PATh website.',
   // Nothing here is worth a search result, and it has no canonical URL of its

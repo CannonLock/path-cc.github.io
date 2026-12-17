@@ -4,6 +4,7 @@ import {
   EventCard,
   splitEvents,
   type BackendEvent,
+  type SiteImageProps,
 } from '@chtc/web-components/content';
 import MiniBarHeading from '@/components/MiniBarHeading';
 import { getSiteEvents } from '@/utils/events';
@@ -15,15 +16,23 @@ export const metadata = listingMetadata(
   '/events'
 );
 
+/**
+ * Card art at its own shape, so wide logos and banners show whole; art taller
+ * than 2:1 is cropped to 2:1. `50cqi` is half the width of the grid cell.
+ */
+function EventCardImage({ style, ...props }: SiteImageProps) {
+  return <ExportedImage {...props} style={{ ...style, aspectRatio: 'auto', maxHeight: '50cqi' }} />;
+}
+
 function EventGrid({ events }: { events: BackendEvent[] }) {
   return (
     <Grid container spacing={2}>
       {events.map((event) => (
-        <Grid key={event.slug.join('/')} size={{ xs: 12, md: 6 }}>
+        <Grid key={event.slug.join('/')} size={{ xs: 12, md: 6 }} sx={{ containerType: 'inline-size' }}>
           <EventCard
             href={`/events/${event.slug.join('/')}/`}
             event={event}
-            imageComponent={ExportedImage}
+            imageComponent={EventCardImage}
           />
         </Grid>
       ))}
