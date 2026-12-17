@@ -1,17 +1,10 @@
 import type { Metadata } from 'next';
 import ExportedImage from 'next-image-export-optimizer';
-import {
-  Article,
-  articleMetadata,
-  type BackendArticle,
-} from '@chtc/web-components/content';
+import { Article, articleMetadata } from '@chtc/web-components/content';
 import { articleHref, getSiteArticle, getSiteArticles } from '@/utils/articles';
-import { getLocalNews, getLocalNewsPost } from '@/utils/localNews';
+import { getAllNews, getLocalNewsPost } from '@/utils/localNews';
 import { PATH_SITE } from '@/site.config';
 import LocalArticle from '../_components/LocalArticle';
-
-/** News lives here; user stories have their own section at `/spotlights`. */
-const PAGE_TYPES: BackendArticle['type'][] = ['news'];
 
 /** Marks where a post lists the published user stories. */
 const USER_STORIES_MARKER = '<!-- user-stories -->';
@@ -38,11 +31,7 @@ function offSiteCanonical(raw: string | undefined): string | undefined {
 }
 
 export async function generateStaticParams() {
-  const articles = await getSiteArticles();
-  return [
-    ...articles.filter((article) => PAGE_TYPES.includes(article.type)),
-    ...getLocalNews(),
-  ].map((article) => ({ slug: article.slug }));
+  return (await getAllNews()).map((article) => ({ slug: article.slug }));
 }
 
 type Params = { params: Promise<{ slug: string[] }> };
