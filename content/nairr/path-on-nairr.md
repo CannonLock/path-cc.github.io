@@ -10,6 +10,6 @@ To address these challenges, the Partnership to Advance Throughput Computing (PA
 
 ## Links
 - [Final Report](/nairr/final-report/)
-- [Report on initial model configuration](./initial_report/report)
+- [Report on initial model configuration](/nairr/initial_report/report/)
 - [NAIRR Pilot Demonstration Project Page](https://nairrpilot.org/projects/demo/path)
 - [NAIRR Pilot Project - Initial Resource Allocation](https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR240335)
