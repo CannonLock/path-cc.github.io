@@ -7,6 +7,7 @@ import {
   extractMarkdownImageUrls,
   recordRemoteImages,
 } from '@/utils/remoteImages';
+import { withRetry } from '@/utils/retry';
 
 const ORGANIZATION = 'CHTC';
 const REPOSITORY = 'events';
@@ -22,7 +23,7 @@ const BRANCH = 'main';
  */
 export async function getSiteEvents(): Promise<BackendEvent[]> {
   const onPath = filterEvents(
-    await getEvents(ORGANIZATION, REPOSITORY, BRANCH),
+    await withRetry('Fetching events', () => getEvents(ORGANIZATION, REPOSITORY, BRANCH)),
     'path'
   );
 

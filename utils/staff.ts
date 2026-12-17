@@ -2,6 +2,7 @@ import { load } from 'js-yaml';
 import { getRawFile, getRepoPaths } from '@chtc/web-components/github';
 import type { Staff } from '@chtc/web-components/content';
 import type { Website } from '@chtc/web-components/content';
+import { withRetry } from '@/utils/retry';
 
 const ORGANIZATION = 'chtc';
 const REPO = 'staff-list';
@@ -22,7 +23,7 @@ const IMAGE_BASE_URL = 'https://chtc.github.io/staff-list/';
  * files), this can go back to re-exporting the package's version.
  */
 export async function getStaff(website: Website): Promise<Staff[]> {
-  const paths = await getRepoPaths(ORGANIZATION, REPO, BRANCH);
+  const paths = await withRetry('Listing staff files', () => getRepoPaths(ORGANIZATION, REPO, BRANCH));
 
   return Promise.all(
     paths
@@ -45,7 +46,7 @@ function absoluteUrl(url: string | undefined): string | undefined {
 }
 
 async function getStaffMember(path: string, website: Website): Promise<Staff> {
-  const text = await getRawFile(ORGANIZATION, REPO, path, BRANCH);
+  const text = await withRetry(`Fetching ${path}`, () => getRawFile(ORGANIZATION, REPO, path, BRANCH));
   const data = load(text) as Staff;
   const merged = {
     ...data,

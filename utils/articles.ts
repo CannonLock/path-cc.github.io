@@ -10,6 +10,7 @@ import {
   extractMarkdownImageUrls,
   recordRemoteImages,
 } from '@/utils/remoteImages';
+import { withRetry } from '@/utils/retry';
 
 const ORGANIZATION = 'CHTC';
 const REPOSITORY = 'Articles';
@@ -50,7 +51,7 @@ export async function getSiteArticles(
   type?: ArticleType
 ): Promise<BackendArticle[]> {
   const onPath = filterArticles(
-    await getArticles(ORGANIZATION, REPOSITORY, BRANCH),
+    await withRetry('Fetching articles', () => getArticles(ORGANIZATION, REPOSITORY, BRANCH)),
     'path'
   );
 
@@ -67,11 +68,9 @@ export async function getSiteArticles(
 export async function getSiteArticle(
   slug: string[]
 ): Promise<BackendArticle> {
-  return getArticle(
-    ORGANIZATION,
-    REPOSITORY,
-    `${slug.join('-')}.md`,
-    BRANCH
+  const path = `${slug.join('-')}.md`;
+  return withRetry(`Fetching article ${path}`, () =>
+    getArticle(ORGANIZATION, REPOSITORY, path, BRANCH)
   );
 }
 

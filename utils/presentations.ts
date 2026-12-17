@@ -4,6 +4,7 @@ import {
   type BackendPresentation,
 } from '@chtc/web-components/content';
 import { recordRemoteImages } from '@/utils/remoteImages';
+import { withRetry } from '@/utils/retry';
 
 const ORGANIZATION = 'CHTC';
 const REPOSITORY = 'Presentations';
@@ -17,7 +18,9 @@ const BRANCH = 'main';
  */
 export async function getSitePresentations(): Promise<BackendPresentation[]> {
   const onPath = filterPresentations(
-    await getPresentations(ORGANIZATION, REPOSITORY, BRANCH),
+    await withRetry('Fetching presentations', () =>
+      getPresentations(ORGANIZATION, REPOSITORY, BRANCH)
+    ),
     'path'
   );
 

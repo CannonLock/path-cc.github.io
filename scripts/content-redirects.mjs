@@ -8,6 +8,7 @@
 // library's ESM `content` entry with its named exports intact.
 import { getArticles, getEvents, getPresentations } from '@chtc/web-components/content';
 import { articleHref } from '../utils/articles';
+import { withRetry } from '../utils/retry';
 
 /** @typedef {{ source: string, destination: string, text?: string }} Redirect */
 
@@ -45,7 +46,7 @@ const sibling = (item) => SIBLINGS.find(({ key }) => publishedOn(item, key));
  * @returns {Promise<Redirect[]>}
  */
 export async function articleRedirects() {
-  const articles = await getArticles('CHTC', 'Articles', 'main');
+  const articles = await withRetry('Fetching articles', () => getArticles('CHTC', 'Articles', 'main'));
   return articles.flatMap((article) => {
     const source = `/news/${jekyllName(article.slug.join('-'))}/`;
     let destination;
@@ -93,7 +94,7 @@ function datedRedirects(items, section) {
  * @returns {Promise<Redirect[]>}
  */
 export async function eventRedirects() {
-  return datedRedirects(await getEvents('CHTC', 'events', 'main'), 'events');
+  return datedRedirects(await withRetry('Fetching events', () => getEvents('CHTC', 'events', 'main')), 'events');
 }
 
 /**
@@ -102,7 +103,7 @@ export async function eventRedirects() {
  */
 export async function presentationRedirects() {
   return datedRedirects(
-    await getPresentations('CHTC', 'Presentations', 'main'),
+    await withRetry('Fetching presentations', () => getPresentations('CHTC', 'Presentations', 'main')),
     'presentations'
   );
 }
