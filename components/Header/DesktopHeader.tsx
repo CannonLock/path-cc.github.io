@@ -23,9 +23,10 @@ import { NavigationItem } from "@/components/Header";
 // Render dropdowns above the sticky AppBar (zIndex.appBar === 1100).
 const MENU_ZINDEX = 1300;
 
-// Open on hover, with a small delay before closing so the pointer can travel
-// across a sub-pixel gap between trigger and menu without flicker. Escape
-// closes an open menu wherever the pointer is; it opens again on the next hover.
+// Open on hover or on activating the trigger (click, Enter or Space), with a
+// small delay before a hover close so the pointer can travel across a
+// sub-pixel gap between trigger and menu without flicker. Escape closes an open
+// menu wherever the pointer is, and so does focus leaving the menu.
 function useHoverMenu() {
 	const [open, setOpen] = useState(false);
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -50,7 +51,12 @@ function useHoverMenu() {
 		timer.current = setTimeout(() => setOpen(false), 120);
 	};
 
-	return { open, enter, leave };
+	const close = () => {
+		if (timer.current) clearTimeout(timer.current);
+		setOpen(false);
+	};
+
+	return { open, enter, leave, close };
 }
 
 /** Top-level menu labels: dark text on the white bar. */
@@ -73,7 +79,18 @@ const topButtonSx = {
 const NavNode = ({ item, top = false }: { item: NavigationItem; top?: boolean }) => {
 	const hasChildren = !!item.children?.length;
 	const anchorRef = useRef<HTMLElement | null>(null);
-	const { open, enter, leave } = useHoverMenu();
+	const listRef = useRef<HTMLUListElement | null>(null);
+	const { open, enter, leave, close } = useHoverMenu();
+
+	// A click with `detail === 0` came from the keyboard (Enter or Space), so
+	// move focus onto the first item; the arrow keys then move through the list.
+	const activate = (event: React.MouseEvent) => {
+		enter();
+		if (event.detail !== 0) return;
+		requestAnimationFrame(() => {
+			listRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+		});
+	};
 
 	if (!hasChildren) {
 		return top ? (
@@ -94,18 +111,35 @@ const NavNode = ({ item, top = false }: { item: NavigationItem; top?: boolean })
 			sx={topButtonSx}
 			aria-haspopup="true"
 			aria-expanded={open}
+			onClick={activate}
 		>
 			{item.label}
 		</Button>
 	) : (
-		<MenuItem ref={anchorRef as React.RefObject<HTMLLIElement>} sx={{ color: 'primary.main' }}>
+		<MenuItem
+			ref={anchorRef as React.RefObject<HTMLLIElement>}
+			sx={{ color: 'primary.main' }}
+			aria-haspopup="true"
+			aria-expanded={open}
+			onClick={activate}
+		>
 			<ListItemText primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }}>{item.label}</ListItemText>
 			<KeyboardArrowRightIcon fontSize="small" sx={{ color: 'primary.main' }} />
 		</MenuItem>
 	);
 
 	return (
-		<Box onMouseEnter={enter} onMouseLeave={leave} sx={{ display: top ? 'inline-flex' : 'block' }}>
+		<Box
+			onMouseEnter={enter}
+			onMouseLeave={leave}
+			onKeyDown={(event) => {
+				if (event.key === 'Escape' && listRef.current?.contains(document.activeElement)) anchorRef.current?.focus();
+			}}
+			onBlur={(event) => {
+				if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close();
+			}}
+			sx={{ display: top ? 'inline-flex' : 'block' }}
+		>
 			{trigger}
 			<Popper
 				open={open}
@@ -115,7 +149,7 @@ const NavNode = ({ item, top = false }: { item: NavigationItem; top?: boolean })
 				sx={{ zIndex: MENU_ZINDEX }}
 			>
 				<Paper elevation={0} sx={{ minWidth: 240, borderRadius: 0, border: 1, borderColor: 'divider', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-					<MenuList dense>
+					<MenuList dense ref={listRef}>
 						{item.children!.map((child) => (
 							<NavNode key={child.label + (child.path ?? '')} item={child} />
 						))}
