@@ -59,7 +59,6 @@ const MobileHeader = ({pages} : {pages: NavigationItem[]}) => {
 					sx={{ width: "100vw" }}
 					role="presentation"
 					onClick={handleDrawerClose}
-					onKeyDown={handleDrawerClose}
 				>
 					<List sx={{pt: 0}}>
 						<Box sx={{ bgcolor: 'common.white', borderBottom: 1, borderColor: 'divider' }} mb={2}>

@@ -44,7 +44,7 @@ export default function ServiceLayout({ title, children }: ServiceLayoutProps) {
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: 'minmax(0, 1fr)', xl: 'minmax(0, 2.75fr) minmax(0, 1fr)' },
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 2.75fr) minmax(0, 1fr)' },
           columnGap: 8,
           alignItems: 'start',
         }}
@@ -55,7 +55,7 @@ export default function ServiceLayout({ title, children }: ServiceLayoutProps) {
         <Box
           component='aside'
           aria-label='Get started'
-          sx={{ display: { xs: 'none', xl: 'block' }, bgcolor: 'grey.100', borderRadius: 2, p: 3 }}
+          sx={{ display: { xs: 'none', lg: 'block' }, bgcolor: 'grey.100', borderRadius: 2, p: 3 }}
         >
           <Stack spacing={4}>
             {SIDEBAR.map((group) => (
