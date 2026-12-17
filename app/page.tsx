@@ -3,10 +3,8 @@ import type { ReactNode } from 'react';
 import ExportedImage from 'next-image-export-optimizer';
 import { Box, Button, Container, Grid, Link, Stack, Tooltip, Typography } from '@mui/material';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import MemoryIcon from '@mui/icons-material/Memory';
 import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
 import { splitEvents } from '@chtc/web-components/content';
@@ -17,14 +15,12 @@ import { listingMetadata } from '@/utils/metadata';
 import { recordRemoteImages } from '@/utils/remoteImages';
 import { siteConfig } from '@/site.config';
 import AiCard from './_components/AiCard';
-import AnnouncementBar from './_components/AnnouncementBar';
 import NewsAndEvents from './_components/NewsAndEvents';
 import TextDivider from './_components/TextDivider';
 import { SERVICES } from './services/_data/services';
 import {
   HOME_SERVICE_ORDER,
   MAPS,
-  NOBEL_BANNER_UNTIL,
   PARTNER_ROWS,
   VIDEO_IDS,
   youtubeThumbnail,
@@ -160,25 +156,8 @@ export default async function Home() {
   // The video thumbnails are remote; see remoteImages.ts.
   recordRemoteImages(VIDEO_IDS.map(youtubeThumbnail));
 
-  // Decided when the site is built; it is rebuilt on a schedule.
-  const showNobel = new Date() < new Date(`${NOBEL_BANNER_UNTIL}T00:00:00Z`);
-
   return (
     <Box component='main' sx={{ flexGrow: 1 }}>
-      {showNobel ? (
-        <AnnouncementBar
-          icon={<EmojiEventsIcon fontSize='small' />}
-          href='/news/2026/10/06/francis-halzen-nobel-prize/'
-          linkLabel='Read More'
-        >
-          <b>Francis Halzen awarded the 2026 Nobel Prize</b>, marking the 4th prize received by HTCondor users!
-        </AnnouncementBar>
-      ) : (
-        <AnnouncementBar icon={<AutoAwesomeIcon fontSize='small' />} href='/ai-hubs/' linkLabel='Learn more'>
-          <b>NSF AI Infrastructure Hub</b> teams, the PATh team is ready to help
-        </AnnouncementBar>
-      )}
-
       {/* Hero */}
       <Box
         component='section'

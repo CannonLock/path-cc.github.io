@@ -11,6 +11,8 @@ import Header, { type NavigationItem } from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics, { GoogleAnalytics } from "@/components/Analytics";
 import { siteConfig } from "@/site.config";
+import HomeAnnouncement from "./_components/HomeAnnouncement";
+import HomeOnly from "./_components/HomeOnly";
 
 /*
  * Site-wide metadata. Every page inherits what it does not set, so this holds
@@ -97,6 +99,9 @@ export default function RootLayout({
 				<ThemeProvider theme={theme}>
 					<CssBaseline />
 					<Box component={"body"} sx={{ margin: 0, padding: 0, bgcolor: 'background.default', color: 'text.primary', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+						<HomeOnly>
+							<HomeAnnouncement />
+						</HomeOnly>
 						<Header pages={pages} />
 						{/*
 							What Pagefind indexes: the page, minus the header and footer. Each
