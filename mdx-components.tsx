@@ -18,18 +18,18 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {children}
       </MiniBarHeading>
     ),
-    h2: ({ children }) => (
-      <Typography variant='h4' component='h2' gutterBottom sx={{ mt: 6, mb: 2 }}>
+    h2: ({ id, children }) => (
+      <Typography id={id} variant='h4' component='h2' gutterBottom sx={{ mt: 6, mb: 2 }}>
         {children}
       </Typography>
     ),
-    h3: ({ children }) => (
-      <Typography variant='h5' component='h3' gutterBottom sx={{ mt: 4, mb: 1.5 }}>
+    h3: ({ id, children }) => (
+      <Typography id={id} variant='h5' component='h3' gutterBottom sx={{ mt: 4, mb: 1.5 }}>
         {children}
       </Typography>
     ),
-    h4: ({ children }) => (
-      <Typography variant='h6' component='h4' gutterBottom sx={{ mt: 3 }}>
+    h4: ({ id, children }) => (
+      <Typography id={id} variant='h6' component='h4' gutterBottom sx={{ mt: 3 }}>
         {children}
       </Typography>
     ),
