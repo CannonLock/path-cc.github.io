@@ -22,6 +22,15 @@ const SIBLINGS = [
 const publishedOn = (item, site) =>
   Array.isArray(item.publish_on) && item.publish_on.includes(site);
 
+/**
+ * The file name as the Jekyll site addressed it: runs of dashes collapsed and
+ * none left at the end (`a--b-.md` was published at `/…/a-b/`).
+ */
+const jekyllName = (name) => name.replace(/-{2,}/g, '-').replace(/-+$/, '');
+
+/** A dated slug (`[y, m, d, name]`) as a path under its section. */
+const jekyllPath = (slug) => [...slug.slice(0, -1), jekyllName(slug.at(-1))].join('/');
+
 /** The first sibling site that publishes this item, if any. */
 const sibling = (item) => SIBLINGS.find(({ key }) => publishedOn(item, key));
 
@@ -38,7 +47,7 @@ const sibling = (item) => SIBLINGS.find(({ key }) => publishedOn(item, key));
 export async function articleRedirects() {
   const articles = await getArticles('CHTC', 'Articles', 'main');
   return articles.flatMap((article) => {
-    const source = `/news/${article.slug.join('-')}/`;
+    const source = `/news/${jekyllName(article.slug.join('-'))}/`;
     let destination;
     if (publishedOn(article, SITE)) {
       destination = articleHref(article);
@@ -53,43 +62,47 @@ export async function articleRedirects() {
 }
 
 /**
- * Legacy event URLs. The Jekyll site built every event in CHTC/events at
- * `/events/<y>/<m>/<d>/<name>/`; PATh's own keep that address here, so only
- * the others need a rule: to the sibling site that publishes them, or to the
- * events listing.
- * @returns {Promise<Redirect[]>}
+ * Redirects for a dated collection (`/<section>/<y>/<m>/<d>/<name>/`).
+ *
+ * The Jekyll site built every item at the address its file name gives (see
+ * `jekyllName`). PATh's own items keep that address here, so they only need a
+ * rule when the file name has dashes the old address dropped; the others go
+ * to the sibling site that publishes them, or to the section's listing.
+ * @returns {Redirect[]}
  */
-export async function eventRedirects() {
-  const events = await getEvents('CHTC', 'events', 'main');
-  return events
-    .filter((event) => !publishedOn(event, SITE))
-    .map((event) => {
-      const other = sibling(event);
-      const path = `/events/${event.slug.join('/')}/`;
-      return {
-        source: path,
-        destination: other ? `${other.origin}${path}` : '/events/',
-        text: event.title,
-      };
-    });
+function datedRedirects(items, section) {
+  return items.flatMap((item) => {
+    const real = `/${section}/${item.slug.join('/')}/`;
+    const legacy = `/${section}/${jekyllPath(item.slug)}/`;
+    if (publishedOn(item, SITE)) {
+      return legacy === real ? [] : [{ source: legacy, destination: real, text: item.title }];
+    }
+    const other = sibling(item);
+    return [
+      {
+        source: legacy,
+        destination: other ? `${other.origin}${real}` : `/${section}/`,
+        text: item.title,
+      },
+    ];
+  });
 }
 
 /**
- * Legacy presentation URLs (`/presentations/<y>/<m>/<d>/<name>/`), handled
- * the same way as events.
+ * Legacy event URLs (`/events/<y>/<m>/<d>/<name>/`).
+ * @returns {Promise<Redirect[]>}
+ */
+export async function eventRedirects() {
+  return datedRedirects(await getEvents('CHTC', 'events', 'main'), 'events');
+}
+
+/**
+ * Legacy presentation URLs (`/presentations/<y>/<m>/<d>/<name>/`).
  * @returns {Promise<Redirect[]>}
  */
 export async function presentationRedirects() {
-  const presentations = await getPresentations('CHTC', 'Presentations', 'main');
-  return presentations
-    .filter((presentation) => !publishedOn(presentation, SITE))
-    .map((presentation) => {
-      const other = sibling(presentation);
-      const path = `/presentations/${presentation.slug.join('/')}/`;
-      return {
-        source: path,
-        destination: other ? `${other.origin}${path}` : '/presentations/',
-        text: presentation.title,
-      };
-    });
+  return datedRedirects(
+    await getPresentations('CHTC', 'Presentations', 'main'),
+    'presentations'
+  );
 }
