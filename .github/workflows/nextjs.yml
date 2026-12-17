@@ -94,7 +94,8 @@ jobs:
 
   # Check every link in the built site; the job fails if any are broken.
   # Only links within the site are checked: external sites go down and
-  # rate-limit often enough that checking them would fail PRs for nothing.
+  # rate-limit often enough that checking them would fail PRs for nothing
+  # (external-links.yml checks those daily).
   link-check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -124,7 +125,7 @@ jobs:
             --exclude-path '${{ env.SITE_ROOT }}/pearc26-aiml'
             '${{ env.SITE_ROOT }}/**/*.html'
 
-  # Publish the built site to the CHTC website-preview server
+  # Publish the built site at https://<pr>-path-cc-github-io-path-cc.website-preview.chtc.io/
   # (CHTC/website-preview). The server authorizes the push with this run's OIDC
   # token, which PRs from forks don't get, so those are skipped.
   preview:
