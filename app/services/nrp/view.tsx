@@ -210,7 +210,7 @@ export default function NrpView({ snapshot }: { snapshot: NrpSnapshot }) {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <Button
-              href='/news/2025-04-07-nrps-path-collaboration/'
+              href='/spotlights/2025/04/07/nrps-path-collaboration/'
               variant='contained'
               size='large'
               fullWidth

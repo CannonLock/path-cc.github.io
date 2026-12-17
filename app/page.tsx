@@ -293,7 +293,7 @@ export default async function Home() {
 
             <SubTitle id='path-facility'>PATh Facility</SubTitle>
             <Typography sx={{ ...LEAD_TEXT, mb: 2 }}>
-              The <Link href='/facility/#using-path-facilities'>PATh facility</Link> provides compute capacity made
+              The <Link href='/facility/#accessing-the-path-facility'>PATh facility</Link> provides compute capacity made
               available for researchers by the NSF through request. The dedicated capacity allows researchers to run
               HTC workloads on purpose built hardware from the convenience of a dedicated Access Point.
             </Typography>
