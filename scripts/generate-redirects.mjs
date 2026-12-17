@@ -92,8 +92,8 @@ function redirectHtml({ destination, text }) {
 
 async function main() {
   // Hand-written rules: the root file plus one file per site area in
-  // `redirects/`, so the areas can be maintained (and were migrated)
-  // independently without editing one shared list.
+  // `redirects/`, so each site area keeps its own list instead of one
+  // shared file.
   const redirectsPath = path.resolve(ROOT, 'static-redirects.json');
   /** @type {Redirect[]} */
   const staticRedirects = JSON.parse(fs.readFileSync(redirectsPath, 'utf-8'));
