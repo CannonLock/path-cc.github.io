@@ -15,7 +15,7 @@ import MiniBarHeading from '@/components/MiniBarHeading';
 import { getSitePresentations } from '@/utils/presentations';
 import { listingMetadata } from '@/utils/metadata';
 import PresentationCards from './_components/PresentationCards';
-import NewsSidebar from './_components/NewsSidebar';
+import NewsSidebar from '@/components/NewsSidebar';
 
 const TITLE = 'Dear CICI PI: A Letter from the OSDF';
 const SERIES = 'CICI Presentation Series';

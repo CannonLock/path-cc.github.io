@@ -3,7 +3,7 @@ import ExportedImage from 'next-image-export-optimizer';
 import { Box, Button, Container, Grid, Link, Typography } from '@mui/material';
 import MiniBarHeading from '@/components/MiniBarHeading';
 import { listingMetadata } from '@/utils/metadata';
-import NewsSidebar from './_components/NewsSidebar';
+import NewsSidebar from '@/components/NewsSidebar';
 
 export const metadata: Metadata = listingMetadata(
   'NAIRR Service Provider for AI Workloads',
