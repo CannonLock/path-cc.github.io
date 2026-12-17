@@ -37,7 +37,7 @@ period of 3 CPU cores and 1 GB of memory unused would count as ‘0 CPU core hou
 (memory limited), and the same period of 2 CPU cores and 6 GB of memory unused
 would count as ‘2 CPU core hours’ (CPU core limited)”
 
-More information is available in [Proposal for classifying the utilization of OSG](https://path-cc.io/GIL/proposal_for_classifying_the_utilization_of_osg/)
+More information is available in [Proposal for classifying the utilization of OSG](/GIL/proposal_for_classifying_the_utilization_of_osg/)
 and further on this document.
 
 The objectives of this document, based on GlideinWMS and HTCondor, are:
