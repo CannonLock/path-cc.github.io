@@ -20,11 +20,12 @@ import AiCard from './_components/AiCard';
 import AnnouncementBar from './_components/AnnouncementBar';
 import NewsAndEvents from './_components/NewsAndEvents';
 import TextDivider from './_components/TextDivider';
+import { SERVICES } from './services/_data/services';
 import {
+  HOME_SERVICE_ORDER,
   MAPS,
   NOBEL_BANNER_UNTIL,
   PARTNER_ROWS,
-  SERVICES,
   VIDEO_IDS,
   youtubeThumbnail,
   type Partner,
@@ -144,6 +145,12 @@ function PartnerLogo({ partner }: { partner: Partner }) {
     logo
   );
 }
+
+const HOME_SERVICES = HOME_SERVICE_ORDER.map((href) => {
+  const service = SERVICES.find((candidate) => candidate.href === href);
+  if (!service) throw new Error(`No service at ${href}`);
+  return service;
+});
 
 export default async function Home() {
   const articles = (await getSiteArticles()).filter(
@@ -501,7 +508,7 @@ export default async function Home() {
 
         <TextDivider id='services'>Services</TextDivider>
         <Grid container spacing={3} sx={{ mb: 4 }}>
-          {SERVICES.map((service) => (
+          {HOME_SERVICES.map((service) => (
             <Grid key={service.href} size={{ xs: 12, md: 6, lg: 4 }}>
               <Typography variant='h5' component='h3' sx={{ fontWeight: 500, mb: 1 }}>
                 <Link href={service.href}>{service.title}</Link>
