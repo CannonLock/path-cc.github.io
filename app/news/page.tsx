@@ -1,8 +1,6 @@
-import ExportedImage from 'next-image-export-optimizer';
 import { Container, Grid } from '@mui/material';
-import { ArticleCard } from '@chtc/web-components/content';
+import ArticleListingCard from '@/components/ArticleListingCard';
 import MiniBarHeading from '@/components/MiniBarHeading';
-import { articleHref } from '@/utils/articles';
 import { getAllNews } from '@/utils/localNews';
 import { listingMetadata } from '@/utils/metadata';
 
@@ -23,10 +21,9 @@ export default async function Page() {
       <Grid container spacing={2}>
         {articles.map((article) => (
           <Grid key={article.slug.join('/')} size={{ xs: 12, sm: 6, lg: 4 }}>
-            <ArticleCard
-              href={articleHref(article)}
+            <ArticleListingCard
               article={article}
-              imageComponent={ExportedImage}
+              hideDate={'hideDate' in article && article.hideDate === true}
             />
           </Grid>
         ))}

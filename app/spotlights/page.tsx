@@ -1,8 +1,7 @@
-import ExportedImage from 'next-image-export-optimizer';
 import { Container, Grid } from '@mui/material';
-import { ArticleCard } from '@chtc/web-components/content';
+import ArticleListingCard from '@/components/ArticleListingCard';
 import MiniBarHeading from '@/components/MiniBarHeading';
-import { articleHref, getSiteArticles } from '@/utils/articles';
+import { getSiteArticles } from '@/utils/articles';
 import { listingMetadata } from '@/utils/metadata';
 
 export const metadata = listingMetadata(
@@ -22,11 +21,7 @@ export default async function Page() {
       <Grid container spacing={2}>
         {stories.map((article) => (
           <Grid key={article.slug.join('/')} size={{ xs: 12, sm: 6, lg: 4 }}>
-            <ArticleCard
-              href={articleHref(article)}
-              article={article}
-              imageComponent={ExportedImage}
-            />
+            <ArticleListingCard article={article} />
           </Grid>
         ))}
       </Grid>
