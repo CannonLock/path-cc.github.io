@@ -40,13 +40,13 @@ function readDocument(file: string): GilDocument {
   };
 }
 
-/** Every GIL report, newest first. */
+/** Every GIL report, newest first; reports from the same day in reverse file-name order. */
 export function getGilDocuments(): GilDocument[] {
   return fs
     .readdirSync(DOCUMENT_DIR)
     .filter((file) => /\.(md|html)$/.test(file))
     .map(readDocument)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => b.date.localeCompare(a.date) || (a.slug < b.slug ? 1 : a.slug > b.slug ? -1 : 0));
 }
 
 export function getGilDocument(slug: string): GilDocument | undefined {
