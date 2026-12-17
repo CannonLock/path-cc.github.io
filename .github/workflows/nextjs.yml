@@ -24,10 +24,11 @@ permissions:
   id-token: write
   pull-requests: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# One production run at a time, skipping runs queued between the run in progress and the latest queued,
+# without cancelling an in-progress deployment. Each pull request has its own group, so PR runs never
+# displace a queued production deployment.
 concurrency:
-  group: 'pages'
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
