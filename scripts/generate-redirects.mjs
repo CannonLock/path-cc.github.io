@@ -72,8 +72,8 @@ function redirectHtml({ destination, text }) {
 <meta name="robots" content="noindex">
 <title>Redirecting…</title>
 <link rel="canonical" href="${safeUrl}">
+<script>window.location.replace(${jsUrl} + (${jsUrl}.indexOf('#') < 0 ? window.location.hash : ''));</script>
 <meta http-equiv="refresh" content="0; url=${safeUrl}">
-<script>window.location.replace(${jsUrl});</script>
 <style>
   body { font-family: system-ui, sans-serif; display: flex; min-height: 100vh; margin: 0; }
   .box { margin: auto; max-width: 32rem; padding: 2rem; text-align: center; }
