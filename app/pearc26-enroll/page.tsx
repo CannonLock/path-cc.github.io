@@ -6,11 +6,15 @@ import AccessCodeView from './view';
 
 const TITLE = 'Access Code Required';
 
-export const metadata: Metadata = listingMetadata(
-  TITLE,
-  'Enter the access code to continue to PEARC 2026 enrollment.',
-  '/pearc26-enroll/'
-);
+// An access-code gate: there is nothing on it for search engines to list.
+export const metadata: Metadata = {
+  ...listingMetadata(
+    TITLE,
+    'Enter the access code to continue to PEARC 2026 enrollment.',
+    '/pearc26-enroll/'
+  ),
+  robots: { index: false, follow: false },
+};
 
 /**
  * SHA-256 of the access code. To change the code, run
