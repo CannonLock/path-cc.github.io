@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
 """Post-build audits over `out/` (the static export).
 
-  python3 scripts/audit-export.py [out-dir] [--site https://path-cc.io]
+  python3 scripts/audit-export.py [out-dir] [--site https://path-cc.io] [--exclude dir/ ...]
 
 1. Pages missing <meta name=description>, og:image, og:site_name, twitter:card.
 2. Canonicals: self-referencing / intentionally external / wrong.
 3. Optimized image references (nextImageExportOptimizer/*) with no generated file.
-Redirect stubs (meta refresh, noindex) are skipped.
+Redirect stubs (meta refresh, noindex) are skipped, as are the directories
+given with --exclude (default: pearc26-aiml/, a Sphinx site served as-is).
 """
 import os, re, sys
+from urllib.parse import unquote
 from html.parser import HTMLParser
 
 out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'out'
 site = 'https://path-cc.io'
+excluded = []
 for i, a in enumerate(sys.argv):
     if a == '--site':
         site = sys.argv[i + 1]
+    elif a == '--exclude':
+        excluded.append(sys.argv[i + 1].strip('/') + '/')
+if not excluded:
+    excluded = ['pearc26-aiml/']
 
 class Meta(HTMLParser):
     def __init__(self):
@@ -43,7 +50,9 @@ pages = []
 for root, _, files in os.walk(out):
     for f in files:
         if f.endswith('.html'):
-            pages.append(os.path.join(root, f))
+            path = os.path.join(root, f)
+            if not any(os.path.relpath(path, out).startswith(d) for d in excluded):
+                pages.append(path)
 pages.sort()
 
 missing = {'description': [], 'og:image': [], 'og:site_name': [], 'twitter:card': []}
@@ -58,7 +67,7 @@ for path in pages:
         skipped += 1
         continue
     rel = os.path.relpath(path, out)
-    url = '/' + rel[:-len('index.html')] if rel.endswith('index.html') else '/' + rel
+    url = '/' + rel[:-len('index.html')] if rel == 'index.html' or rel.endswith('/index.html') else '/' + rel
     if url == '/': url = '/'
     for k in missing:
         if not m.meta.get(k): missing[k].append(url)
@@ -76,14 +85,14 @@ for path in pages:
     for src in m.img:
         if 'nextImageExportOptimizer' in src:
             img_refs += 1
-            local = src.split('?')[0]
+            local = unquote(src.split('?')[0])
             local = local[len(site):] if local.startswith(site) else local
             fs = os.path.join(out, local.lstrip('/'))
             if not os.path.exists(fs):
                 img_missing.add(local)
 
 total = len(pages) - skipped
-print(f'Audited {total} pages ({skipped} redirect/noindex stubs skipped) in {out}')
+print(f'Audited {total} pages ({skipped} redirect/noindex stubs skipped; excluded {", ".join(excluded)}) in {out}')
 print('\n== 1. Missing metadata ==')
 for k, v in missing.items():
     print(f'  {k}: {len(v)} of {total}')
