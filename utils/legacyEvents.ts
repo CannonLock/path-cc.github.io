@@ -2,17 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import type { BackendEvent } from '@chtc/web-components/content';
+import { toIsoDay } from '@/utils/eventDate';
 
 const EVENTS_DIR = path.join(process.cwd(), 'content', 'events');
 
 const SIDEBAR_MARKER = '<!-- sidebar -->';
 const ENDBLOCK_MARKER = '<!-- endblock -->';
-
-/** `YYYY-MM-DD` from a YAML date or string. */
-function isoDay(value: unknown): string {
-  if (value instanceof Date) return value.toISOString().slice(0, 10);
-  return String(value ?? '').slice(0, 10);
-}
 
 function withLeadingSlash(imagePath: string): string {
   return imagePath.startsWith('/') || imagePath.startsWith('http') ? imagePath : `/${imagePath}`;
@@ -30,8 +25,8 @@ function readEvent(fileName: string): BackendEvent {
     path: fileName,
     title,
     short_title: data.short_title,
-    start_date: isoDay(data.start_date),
-    end_date: isoDay(data.end_date),
+    start_date: toIsoDay(data.start_date),
+    end_date: toIsoDay(data.end_date),
     publish_on: ['path'],
     excerpt: data.excerpt?.toString().trim(),
     image: data.image
