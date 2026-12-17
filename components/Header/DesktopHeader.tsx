@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import NextLink from "next/link";
 import Toolbar from "@mui/material/Toolbar";
 import SiteSearch from '@/components/SiteSearch';
@@ -13,6 +13,7 @@ import MenuItem from "@mui/material/MenuItem";
 import ListItemText from "@mui/material/ListItemText";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import PhoneIcon from "@mui/icons-material/Phone";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import IconButton from "@mui/material/IconButton";
 
@@ -23,10 +24,22 @@ import { NavigationItem } from "@/components/Header";
 const MENU_ZINDEX = 1300;
 
 // Open on hover, with a small delay before closing so the pointer can travel
-// across a sub-pixel gap between trigger and menu without flicker.
+// across a sub-pixel gap between trigger and menu without flicker. Escape
+// closes an open menu wherever the pointer is; it opens again on the next hover.
 function useHoverMenu() {
 	const [open, setOpen] = useState(false);
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	useEffect(() => {
+		if (!open) return;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key !== 'Escape') return;
+			if (timer.current) clearTimeout(timer.current);
+			setOpen(false);
+		};
+		document.addEventListener('keydown', onKeyDown);
+		return () => document.removeEventListener('keydown', onKeyDown);
+	}, [open]);
 
 	const enter = () => {
 		if (timer.current) clearTimeout(timer.current);
@@ -137,6 +150,9 @@ const DesktopHeader = ({ pages }: { pages: NavigationItem[] }) => {
 					<SiteSearch variant="inline" />
 				</Box>
 				<Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 1 }}>
+					<IconButton component={NextLink} href="/contact/" aria-label="Contact PATh" sx={{ color: 'primary.main' }}>
+						<PhoneIcon sx={{ fontSize: 28 }} />
+					</IconButton>
 					<IconButton href={YOUTUBE} aria-label="PATh on YouTube" sx={{ color: 'primary.main' }}>
 						<YouTubeIcon fontSize="large" />
 					</IconButton>
