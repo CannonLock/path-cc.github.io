@@ -1,5 +1,6 @@
 import ExportedImage from 'next-image-export-optimizer';
 import { Box, Typography } from '@mui/material';
+import { CONTENT_IMAGE_STYLE } from '@/utils/images';
 
 type FigureProps = {
   src: string;
@@ -7,11 +8,13 @@ type FigureProps = {
   width: number;
   height: number;
   caption?: string;
-  /** Largest width the image is shown at, in px. Defaults to the md content column. */
+  /** Largest width the image is shown at, in px. Defaults to its own, up to the md content column. */
   maxWidth?: number;
   /** For animated images, which the optimizer would flatten to one frame. */
   unoptimized?: boolean;
   priority?: boolean;
+  /** Draw a thin border, for screenshots whose background blends into the page. */
+  framed?: boolean;
 };
 
 /**
@@ -25,9 +28,10 @@ export default function Figure({
   width,
   height,
   caption,
-  maxWidth = 852,
+  maxWidth = Math.min(width, 852),
   unoptimized,
   priority,
+  framed = false,
 }: FigureProps) {
   return (
     <Box component='figure' sx={{ my: 4, mx: 0 }}>
@@ -40,7 +44,12 @@ export default function Figure({
           sizes={`(max-width: ${maxWidth + 48}px) 100vw, ${maxWidth}px`}
           unoptimized={unoptimized}
           priority={priority}
-          style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 10 }}
+          style={{
+            ...CONTENT_IMAGE_STYLE,
+            width: '100%',
+            display: 'block',
+            ...(framed && { border: '1px solid rgba(0, 0, 0, 0.24)' }),
+          }}
         />
       </Box>
       {caption && (

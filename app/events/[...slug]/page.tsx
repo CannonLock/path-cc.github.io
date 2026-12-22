@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import ExportedImage from 'next-image-export-optimizer';
-import { Box, Container, Grid, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import {
   eventMetadata,
   formatEventDate,
@@ -8,7 +9,10 @@ import {
   type BackendEvent,
 } from '@chtc/web-components/content';
 import MarkdownContainer from '@/components/MarkdownContainer';
-import { getSiteEvents } from '@/utils/events';
+import Panel from '@/components/Panel';
+import PostLayout from '@/components/PostLayout';
+import { eventHref, getSiteEvents } from '@/utils/events';
+import { CONTENT_IMAGE_STYLE } from '@/utils/images';
 import { getLegacyEvents } from '@/utils/legacyEvents';
 import { PATH_SITE } from '@/site.config';
 
@@ -37,7 +41,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const event = await getEventBySlug(slug);
   if (!event) return { title: 'Event Not Found' };
   return eventMetadata(event, {
-    path: `/events/${event.slug.join('/')}`,
+    path: eventHref(event),
     site: PATH_SITE,
   });
 }
@@ -46,33 +50,17 @@ export default async function Page({ params }: Params) {
   const { slug } = await params;
   const event = await getEventBySlug(slug);
 
-  if (!event) {
-    return (
-      <Container>
-        <Box textAlign='center' pt={6}>
-          <Typography variant='h3' component='h1'>
-            Event Not Found
-          </Typography>
-        </Box>
-      </Container>
-    );
-  }
-
-  const dateLabel = `${isUpcoming(event) ? 'Upcoming Event' : 'Past Event'} | ${formatEventDate(event.start_date, event.end_date)}`;
+  if (!event) notFound();
 
   return (
-    <Container maxWidth='lg' sx={{ pt: 4 }}>
-      <Typography
-        variant='h6'
-        component='p'
-        color='text.secondary'
-        textAlign='right'
-      >
-        {dateLabel}
-      </Typography>
-
+    <PostLayout
+      title={event.title}
+      byline={isUpcoming(event) ? 'Upcoming Event' : 'Past Event'}
+      date={formatEventDate(event.start_date, event.end_date)}
+      maxWidth={event.sidebar ? 'lg' : 'md'}
+    >
       {event.banner && (
-        <Box mt={2}>
+        <Box sx={{ mb: 4 }}>
           {/*
             Banners range from wide event artwork to ordinary photos, so the
             image keeps its own aspect ratio up to a height cap instead of
@@ -86,27 +74,15 @@ export default async function Page({ params }: Params) {
             // Full width of the `lg` container.
             sizes='(max-width: 1200px) 100vw, 1152px'
             priority
-            style={{
-              display: 'block',
-              width: '100%',
-              height: 'auto',
-              maxHeight: 480,
-              objectFit: 'cover',
-            }}
+            style={{ ...CONTENT_IMAGE_STYLE, display: 'block', width: '100%', maxHeight: 480, objectFit: 'cover' }}
           />
           {event.banner.credit && (
-            <Box sx={{ bgcolor: 'grey.100', px: 1, py: 0.5 }}>
-              <Typography variant='caption' color='text.secondary'>
-                {event.banner.credit}
-              </Typography>
-            </Box>
+            <Typography variant='caption' component='p' color='text.secondary' sx={{ mt: 0.5 }}>
+              {event.banner.credit}
+            </Typography>
           )}
         </Box>
       )}
-
-      <Typography variant='h3' component='h1' mt={3} mb={3}>
-        {event.title}
-      </Typography>
 
       <Grid container spacing={4}>
         <Grid size={{ xs: 12, md: event.sidebar ? 8 : 12 }}>
@@ -114,17 +90,17 @@ export default async function Page({ params }: Params) {
         </Grid>
         {event.sidebar && (
           <Grid size={{ xs: 12, md: 4 }}>
-            <Box sx={{ bgcolor: 'grey.100', borderRadius: 1, p: 3 }}>
-              <MarkdownContainer content={event.sidebar} />
-            </Box>
+            <Panel>
+              <MarkdownContainer content={event.sidebar} headingIdPrefix='sidebar-' />
+            </Panel>
           </Grid>
         )}
         {event.endblock && (
           <Grid size={{ xs: 12 }}>
-            <MarkdownContainer content={event.endblock} />
+            <MarkdownContainer content={event.endblock} headingIdPrefix='end-' />
           </Grid>
         )}
       </Grid>
-    </Container>
+    </PostLayout>
   );
 }

@@ -7,7 +7,7 @@
     "dev": "next dev --turbopack",
     "prebuild": "node scripts/reset-remote-images.mjs",
     "build": "next build",
-    "postbuild": "node scripts/validate-remote-images.mjs && next-image-export-optimizer && next-sitemap && tsx scripts/generate-redirects.mjs && pagefind --site out",
+    "postbuild": "node scripts/validate-remote-images.mjs && next-image-export-optimizer && next-sitemap && tsx scripts/generate-redirects.mjs",
     "start": "next start",
     "lint": "eslint .",
     "analyze": "ANALYZE=true next build",
@@ -53,8 +53,6 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "15.4.6",
-    "node-html-parser": "^9.0.5",
-    "pagefind": "^1.5.2",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }

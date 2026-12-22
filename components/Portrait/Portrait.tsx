@@ -10,7 +10,7 @@ function initials(name: string): string {
 }
 
 /**
- * A square staff headshot. The page that renders it must record the URL with
+ * A staff headshot, square unless `fillHeight` is set. The page that renders it must record the URL with
  * `recordStaffImages` so the export optimizer generates its variants.
  *
  * The initials sit behind the photo rather than being swapped in on error, so
@@ -25,18 +25,21 @@ export default function Portrait({
   image,
   sizes,
   initialsSize = '2.25rem',
+  fillHeight = false,
 }: {
   name: string;
   image?: string;
   sizes: string;
   initialsSize?: string;
+  /** Stretch to the height of a flex parent; never shorter than square. */
+  fillHeight?: boolean;
 }) {
   return (
     <Box
       sx={{
         position: 'relative',
         width: '100%',
-        aspectRatio: 1,
+        ...(fillHeight ? { minHeight: '100%', '&::before': { content: '""', pt: '100%', gridArea: '1 / 1' } } : { aspectRatio: 1 }),
         display: 'grid',
         placeItems: 'center',
         bgcolor: 'grey.200',
@@ -45,7 +48,7 @@ export default function Portrait({
     >
       <Typography
         aria-hidden
-        sx={{ fontSize: initialsSize, fontWeight: 700, color: 'grey.500', userSelect: 'none' }}
+        sx={{ gridArea: '1 / 1', fontSize: initialsSize, fontWeight: 700, color: 'grey.500', userSelect: 'none' }}
       >
         {initials(name)}
       </Typography>

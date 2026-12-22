@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import { Box, Link, Typography } from '@mui/material';
+import { Box, Link } from '@mui/material';
+import DateLabel from '@/components/DateLabel';
 import ServiceLayout from '@/components/ServiceLayout';
 import { MDX_BODY } from '@/components/MdxBody';
 import { listingMetadata } from '@/utils/metadata';
-import { formatGilDate, getGilDocuments } from '@/app/GIL/_lib/documents';
+import { getGilDocuments } from '@/app/GIL/_lib/documents';
 import { SERVICES } from '../_data/services';
 import Content from './content.mdx';
 
@@ -22,11 +23,10 @@ export default function GilServicePage() {
             key={article.slug}
             sx={{ borderLeft: 4, borderColor: 'primary.main', bgcolor: 'grey.50', px: 2.5, py: 1.5, mb: 1.5 }}
           >
-            <Typography sx={{ fontSize: 'inherit' }}>
-              <Link href={`/GIL/${article.slug}/`} underline='hover' sx={{ fontWeight: 600 }}>
-                {formatGilDate(article.date)} - {article.title}
-              </Link>
-            </Typography>
+            <Link href={`/GIL/${article.slug}/`} underline='hover' sx={{ fontWeight: 600 }}>
+              {article.title}
+            </Link>
+            <DateLabel date={article.date} />
           </Box>
         ))}
       </Box>

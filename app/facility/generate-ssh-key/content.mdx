@@ -1,4 +1,4 @@
-import Screenshot from '../_components/Screenshot';
+import Figure from '@/components/Figure';
 
 Logging into a PATh Facility Access Point requires authenticating your credientials using one of two options: **web authentication** or **SSH key pair authentication**. This guide is for users who would like to authenticate using SSH key pairs.
 
@@ -86,7 +86,7 @@ continue with the directions below.
 
 6. Click the "Save private key" and "Save public key" buttons to save both keys. **You must save both keys.** You will need them to successfully login from your machine.
 
-   <Screenshot src="https://raw.githubusercontent.com/OSGConnect/connectbook/master/images/puttygen_ssh_key.png" alt="PuttyGen Window" width={1002} height={968} />
+   <Figure framed src="https://raw.githubusercontent.com/OSGConnect/connectbook/master/images/puttygen_ssh_key.png" alt="PuttyGen Window" width={1002} height={968} />
 
 7. In Step 2 below, you will upload your public key to the [PATh Facility registration website](https://registry.cilogon.org/registry/co_petitions/start/coef:263). The expected key is a single line, with three fields looking something like `ssh-rsa ASSFFSAF... user@host`.
 
@@ -99,19 +99,19 @@ To add your public key to the [PATh Facility registration website](https://regis
 
 2. Click your name at the top right. In the dropdown box, click "My Profile (OSG)" button.
 
-   <Screenshot src="/images/ssh-homepage-dropdown.png" alt="Registry menu under your name with the My Profile (OSG) option" width={638} height={228} />
+   <Figure framed src="/images/ssh-homepage-dropdown.png" alt="Registry menu under your name with the My Profile (OSG) option" width={638} height={228} />
 
 3. On the right hand side of your profile, click "Authenticators" link.
 
-   <Screenshot src="/images/ssh-edit-profile.png" alt="Profile page with the Authenticators link" width={559} height={318} />
+   <Figure framed src="/images/ssh-edit-profile.png" alt="Profile page with the Authenticators link" width={559} height={318} />
 
 4. On the authenticators page, click the "Manage" button.
 
-   <Screenshot src="/images/ssh-authenticator-select.png" alt="Authenticators page with the Manage button" width={613} height={126} />
+   <Figure framed src="/images/ssh-authenticator-select.png" alt="Authenticators page with the Manage button" width={613} height={126} />
 
 5. On the new SSH Keys page, click "Add SSH Key" and browse your computer to upload your public SSH key. The expected key is a single line, with three fields looking something like `ssh-rsa ASSFFSAF... user@host`.
 
-   <Screenshot src="/images/ssh-key-list.png" alt="SSH Keys page with the Add SSH Key link" width={616} height={137} />
+   <Figure framed src="/images/ssh-key-list.png" alt="SSH Keys page with the Add SSH Key link" width={616} height={137} />
 
    **Mac Operating Systems**: When you click "browse", your Mac Finder window will appear. At the top of the Finder window, open the drop-down box and select "Macintosh HD". Then navigate to "Users" and select your username. Using your keyboard, type `Command + Shift + . ` to reveal hidden files and directories. Open the `.ssh` directory, and select the `id_rsa.pub` file. Click the "Upload" box to upload your public SSH key.
 
@@ -150,7 +150,7 @@ should be logged in.
 
 On older versions of Windows, you can use the [Putty program](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to log in.
 
-<Screenshot src="https://raw.githubusercontent.com/OSGConnect/connectbook/master/images/putty-screenshots.png" alt="PuTTY Intructions Screenshot" width={1962} height={913} />
+<Figure framed src="https://raw.githubusercontent.com/OSGConnect/connectbook/master/images/putty-screenshots.png" alt="PuTTY Intructions Screenshot" width={1962} height={913} />
 
 1. Open the `PutTTY` program. If necessary, you can download PuTTY from the website here [PuTTY download page](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
 

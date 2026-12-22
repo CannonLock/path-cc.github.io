@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Box, Container, Typography } from '@mui/material';
-import MiniBarHeading from '@/components/MiniBarHeading';
+import { Box, Typography } from '@mui/material';
+import SidebarLayout from '@/components/SidebarLayout';
 import TocNav from './TocNav';
 import type { TocEntry, TocItem } from './TocLayout.types';
 
@@ -33,44 +33,26 @@ type TocLayoutProps = {
 
 /**
  * A long page with a sticky "Contents" list beside the body on wide screens.
- * Renders the page's `<main>` landmark and its `h1`.
  */
 export default function TocLayout({ title, toc, belowToc, children }: TocLayoutProps) {
   const entries = resolve(toc);
 
   return (
-    <Container component='main' maxWidth='lg' sx={{ flexGrow: 1, py: { xs: 5, md: 8 } }}>
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) 16rem' },
-          columnGap: 6,
-        }}
-      >
-        <Box
-          sx={{
-            minWidth: 0,
-            maxWidth: 852,
-            '& [id]': { scrollMarginTop: HEADER_OFFSET },
-          }}
-        >
-          <MiniBarHeading component='h1' variant='h3' sx={{ mb: 4 }}>
-            {title}
-          </MiniBarHeading>
-          {children}
-        </Box>
-        {entries.length > 0 && (
-          <Box component='aside' sx={{ display: { xs: 'none', lg: 'block' } }}>
-            <Box sx={{ position: 'sticky', top: HEADER_OFFSET }}>
-              <Typography component='h2' variant='h6' sx={{ mb: 1.5 }}>
-                Contents
-              </Typography>
-              <TocNav entries={entries} label='Contents' />
-              {belowToc && <Box sx={{ mt: 4 }}>{belowToc}</Box>}
-            </Box>
+    <SidebarLayout
+      title={title}
+      sidebar={
+        entries.length > 0 && (
+          <Box component='aside' sx={{ position: 'sticky', top: HEADER_OFFSET }}>
+            <Typography component='h2' variant='h6' sx={{ mb: 1.5 }}>
+              Contents
+            </Typography>
+            <TocNav entries={entries} label='Contents' />
+            {belowToc && <Box sx={{ mt: 4 }}>{belowToc}</Box>}
           </Box>
-        )}
-      </Box>
-    </Container>
+        )
+      }
+    >
+      {children}
+    </SidebarLayout>
   );
 }

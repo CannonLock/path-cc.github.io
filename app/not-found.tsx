@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Container, Typography } from '@mui/material';
+import { Link } from '@mui/material';
 import { pageTitle } from '@chtc/web-components/content';
+import ContentPage from '@/components/ContentPage';
+import { Paragraph } from '@/components/Prose';
 import { PATH_SITE } from '@/site.config';
 
 export const metadata: Metadata = {
@@ -15,19 +16,16 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container component='main' maxWidth='md' sx={{ flexGrow: 1, py: 5 }}>
-      <Typography variant='h2' component='h1' gutterBottom>
-        404 Page Not Found
-      </Typography>
-      <Typography paragraph>
+    <ContentPage title='404 Page Not Found'>
+      <Paragraph>
         The page you were looking for was not found. If you believe this was in
         error, please contact{' '}
         <Link href='mailto:support@path-cc.io'>support@path-cc.io</Link>.
-      </Typography>
-      <Typography paragraph>
+      </Paragraph>
+      <Paragraph>
         For other ways to get in touch, see{' '}
         <Link href='/contact/'>Contact PATh</Link>.
-      </Typography>
-    </Container>
+      </Paragraph>
+    </ContentPage>
   );
 }

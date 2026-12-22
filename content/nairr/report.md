@@ -147,8 +147,7 @@ Evaluation of validation data was done within the training job, though
 the generation script supports separate side-nodes for evaluation.
 
 <figure id="fig:dag">
-<p><img src="/images/nairr/initial_report/DAG.png" style="width:80.0%" alt="image" /> <span id="fig:dag"
-data-label="fig:dag"></span></p>
+<p><img src="/images/nairr/initial_report/DAG.png" style="width:80.0%" alt="image" /></p>
 <figcaption>A diagram showing the shape of the DAG implemented. The
 diagram shows 2 training runs, each of 5 epochs, for
 simplicity.</figcaption>
@@ -196,23 +195,20 @@ utilized:
 
 <figure id="fig:gpu_distribution">
 <p><img src="/images/nairr/initial_report/gpu_distribution_analysis.png" style="width:80.0%"
-alt="image" /> <span id="fig:gpu_distribution"
-data-label="fig:gpu_distribution"></span></p>
+alt="image" /></p>
 <figcaption>Distribution of epochs by GPU model.</figcaption>
 </figure>
 
 <figure id="fig:resource_time_breakdown">
 <p><img src="/images/nairr/initial_report/resource_time_breakdown.png" style="width:80.0%"
-alt="image" /> <span id="fig:resource_time_breakdown"
-data-label="fig:resource_time_breakdown"></span></p>
+alt="image" /></p>
 <figcaption>Distribution of training time (left) and epochs trained
 (right) by targeted resource.</figcaption>
 </figure>
 
 <figure id="fig:gpu_runtime">
 <p><img src="/images/nairr/initial_report/gpu_runtime_by_resource_boxplot.png" style="width:80.0%"
-alt="image" /> <span id="fig:gpu_runtime"
-data-label="fig:gpu_runtime"></span></p>
+alt="image" /></p>
 <figcaption>Distribution of training time by GPU type and targeted
 resource.</figcaption>
 </figure>
@@ -401,7 +397,7 @@ Science Foundation (award NSF-OAC 2005572).
 
 # References
 
-[^1]: Gelman, S., et al. (2025). Biophysics-based protein language models for protein engineering. *Nature Communications*. https://doi.org/10.1038/s41467-024-55372-2
+[^1]: Gelman, S., Johnson, B., Freschlin, C. R., et al. (2025). Biophysics-based protein language models for protein engineering. *Nature Methods*, 22(9), 1868–1879. https://doi.org/10.1038/s41592-025-02776-2
 
 [^2]: Gelman, S. (2025). METL training data and environments (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.14916528
 

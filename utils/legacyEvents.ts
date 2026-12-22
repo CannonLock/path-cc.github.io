@@ -3,15 +3,12 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import type { BackendEvent } from '@chtc/web-components/content';
 import { toIsoDay } from '@/utils/eventDate';
+import { withLeadingSlash } from '@/utils/images';
 
 const EVENTS_DIR = path.join(process.cwd(), 'content', 'events');
 
 const SIDEBAR_MARKER = '<!-- sidebar -->';
 const ENDBLOCK_MARKER = '<!-- endblock -->';
-
-function withLeadingSlash(imagePath: string): string {
-  return imagePath.startsWith('/') || imagePath.startsWith('http') ? imagePath : `/${imagePath}`;
-}
 
 function readEvent(fileName: string): BackendEvent {
   const slug = fileName.replace(/\.md$/, '');

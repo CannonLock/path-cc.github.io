@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { Box, Card, CardContent, Link, Typography } from '@mui/material';
+import { Grid } from '@mui/material';
 import ContentPage from '@/components/ContentPage';
+import FeatureCard from '@/components/FeatureCard';
 import { listingMetadata } from '@/utils/metadata';
 import { SERVICES } from './_data/services';
 
@@ -13,43 +14,15 @@ export const metadata: Metadata = listingMetadata(
 export default function ServicesPage() {
   return (
     <ContentPage title='Services' maxWidth='lg'>
-      <Box
-        component='ul'
-        sx={{
-          listStyle: 'none',
-          p: 0,
-          m: 0,
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
-          gap: 3,
-        }}
-      >
+      <Grid container spacing={3} component='ul' sx={{ listStyle: 'none', p: 0, m: 0 }}>
         {SERVICES.map((service) => (
-          <Box component='li' key={service.href}>
-            <Card
-              variant='outlined'
-              sx={{
-                height: '100%',
-                borderTop: 4,
-                borderTopColor: 'primary.main',
-                transition: 'box-shadow .15s ease',
-                '&:hover': { boxShadow: 3 },
-              }}
-            >
-              <CardContent sx={{ p: 3 }}>
-                <Typography component='h2' variant='h5' sx={{ mb: 1.5 }}>
-                  <Link href={service.href} underline='hover'>
-                    {service.title}
-                  </Link>
-                </Typography>
-                <Typography color='text.secondary' sx={{ lineHeight: 1.7 }}>
-                  {service.excerpt}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Box>
+          <Grid key={service.href} size={{ xs: 12, md: 6 }} component='li'>
+            <FeatureCard title={service.title} href={service.href}>
+              {service.excerpt}
+            </FeatureCard>
+          </Grid>
         ))}
-      </Box>
+      </Grid>
     </ContentPage>
   );
 }

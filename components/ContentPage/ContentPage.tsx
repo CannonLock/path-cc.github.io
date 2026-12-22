@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Container, type Breakpoint } from '@mui/material';
-import MiniBarHeading from '@/components/MiniBarHeading';
+import PageTitle from '@/components/PageTitle';
 
 type ContentPageProps = {
   title: string;
@@ -13,9 +13,7 @@ type ContentPageProps = {
 export default function ContentPage({ title, maxWidth = 'md', children }: ContentPageProps) {
   return (
     <Container component='main' maxWidth={maxWidth} sx={{ flexGrow: 1, py: { xs: 5, md: 8 } }}>
-      <MiniBarHeading component='h1' variant='h2' sx={{ mb: 4 }}>
-        {title}
-      </MiniBarHeading>
+      <PageTitle>{title}</PageTitle>
       {children}
     </Container>
   );

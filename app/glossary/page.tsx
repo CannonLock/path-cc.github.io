@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import ExportedImage from 'next-image-export-optimizer';
-import { Box, Grid, Link, Typography } from '@mui/material';
+import { Grid, Link, Typography } from '@mui/material';
 import ContentPage from '@/components/ContentPage';
+import Panel from '@/components/Panel';
+import { Paragraph, UnorderedList } from '@/components/Prose';
 import { listingMetadata } from '@/utils/metadata';
 
 export const metadata = listingMetadata(
@@ -11,28 +13,16 @@ export const metadata = listingMetadata(
 );
 
 /** A glossary entry's panel. */
-function Panel({ children }: { children: ReactNode }) {
-  return <Box sx={{ bgcolor: 'grey.100', borderRadius: 2, p: 3, mb: 3 }}>{children}</Box>;
+function Entry({ children }: { children: ReactNode }) {
+  return <Panel sx={{ mb: 3, '& > :last-child': { mb: 0 } }}>{children}</Panel>;
 }
 
 /** A term, with an anchor other entries and pages link to. */
 function Term({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <Typography id={id} variant='h6' component='h2' sx={{ mb: 1, scrollMarginTop: 96 }}>
+    <Typography id={id} variant='h6' component='h2' sx={{ mb: 1 }}>
       {children}
     </Typography>
-  );
-}
-
-function Text({ children }: { children: ReactNode }) {
-  return <Typography sx={{ mb: 1.5, lineHeight: 1.7 }}>{children}</Typography>;
-}
-
-function List({ children }: { children: ReactNode }) {
-  return (
-    <Box component='ul' sx={{ pl: 3, my: 0, lineHeight: 1.7, '& li': { mb: 0.5 } }}>
-      {children}
-    </Box>
   );
 }
 
@@ -52,39 +42,39 @@ function Diagram({ src, alt, width, height }: { src: string; alt: string; width:
 export default function Page() {
   return (
     <ContentPage title='Glossary and Concepts' maxWidth='lg'>
-      <Typography sx={{ mb: 4, lineHeight: 1.7 }}>
+      <Paragraph sx={{ mb: 4 }}>
         Since the inception of “High Throughput Computing” in 1996 the PATh partners have coined many terms and
         concepts to help better describe their computational methodology. Below are the terms that have been
         introduced and a description of each.
-      </Typography>
+      </Paragraph>
 
-      <Panel>
+      <Entry>
         <Term id='high-throughput-computing-htc'>High Throughput Computing (HTC)</Term>
-        <Text>Maximizing the throughput of a computing resource toward a common problem.</Text>
-      </Panel>
+        <Paragraph>Maximizing the throughput of a computing resource toward a common problem.</Paragraph>
+      </Entry>
 
-      <Panel>
+      <Entry>
         <Term id='distributed-high-throughput-computing-dhtc'>Distributed High Throughput Computing (dHTC)</Term>
-        <Text>
+        <Paragraph>
           Specialized by the <Link href='#osg-consortium'>OSG</Link>, dHTC involves running a HTC infrastructure
           across many independent, collaborating administrative domains.
-        </Text>
-      </Panel>
+        </Paragraph>
+      </Entry>
 
-      <Panel>
+      <Entry>
         <Term id='osg-consortium'>
-          <Link href='https://osg-htc.org'>OSG Consortium</Link>
+          <Link href='https://osg-htc.org' underline='hover'>OSG Consortium</Link>
         </Term>
-        <Text>
+        <Paragraph>
           A consortium dedicated to the advancement of all of Open Science via the practice of{' '}
           <Link href='#distributed-high-throughput-computing-dhtc'>distributed High Throughput Computing</Link>, and
           the advancement of its state of the art.
-        </Text>
-        <Text>
+        </Paragraph>
+        <Paragraph>
           The OSG Consortium provides a fabric of services, including a software stack, that organizations can use
           to build dHTC environments. These services can be used by resource providers to build dHTC environments.
-        </Text>
-        <List>
+        </Paragraph>
+        <UnorderedList>
           <li>
             The consortium coordinates the efforts contributed by projects such as the NSF-funded{' '}
             <Link href='https://iris-hep.org/'>IRIS-HEP</Link> and PATh.
@@ -93,32 +83,32 @@ export default function Page() {
             One important service in the OSG fabric of services is the{' '}
             <Link href='#open-science-pool-ospool'>Open Science Pool</Link>.
           </li>
-        </List>
-      </Panel>
+        </UnorderedList>
+      </Entry>
 
-      <Panel>
+      <Entry>
         <Term id='htcondor-software-suite-htcss'>
-          <Link href='https://htcondor.org'>HTCondor Software Suite (HTCSS)</Link>
+          <Link href='https://htcondor.org' underline='hover'>HTCondor Software Suite (HTCSS)</Link>
         </Term>
-        <Text>
+        <Paragraph>
           HTCSS, based out of the <Link href='https://chtc.cs.wisc.edu'>Center for High Throughput Computing</Link>{' '}
           at UW-Madison, implements several technologies for creating a dHTC environment.
-        </Text>
+        </Paragraph>
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, md: 8 }}>
             <Term id='access-point'>Access Point (AP)</Term>
-            <Text>
+            <Paragraph>
               Users can place their workloads (such as jobs, job sets, and DAGs) at an Access Point. The Access Point
               accesses one or more resource pools to acquire resources.
-            </Text>
+            </Paragraph>
             <Term id='execution-point-ep'>Execution Point (EP)</Term>
-            <Text>The Execution Point is given jobs by an Access Point and executes them.</Text>
+            <Paragraph>The Execution Point is given jobs by an Access Point and executes them.</Paragraph>
             <Term id='central-manager'>Central Manager (CM)</Term>
-            <Text>Locates daemons and allocates shares of the overall resource pool.</Text>
+            <Paragraph>Locates daemons and allocates shares of the overall resource pool.</Paragraph>
             <Term id='compute-entrypoint-ce'>Compute Entrypoint (CE)</Term>
-            <Text>
+            <Paragraph>
               Provides a mechanism to integrate a local resource (such as a batch system) with the outside world.
-            </Text>
+            </Paragraph>
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
             <Diagram
@@ -129,17 +119,17 @@ export default function Page() {
             />
           </Grid>
         </Grid>
-      </Panel>
+      </Entry>
 
-      <Panel>
+      <Entry>
         <Grid container spacing={3} alignItems='center'>
           <Grid size={{ xs: 12, lg: 7 }}>
             <Term id='open-science-compute-federation-oscf'>Open Science Compute Federation (OSCF)</Term>
-            <Text>
+            <Paragraph>
               The OSCF provides a set of services for requesting and allocating computing resources and creating{' '}
               <Link href='#distributed-high-throughput-computing-dhtc'>dHTC</Link> environments.
-            </Text>
-            <List>
+            </Paragraph>
+            <UnorderedList>
               <li>
                 The <Link href='#compute-entrypoint-ce'>Compute Entrypoint</Link>, hosted on-premises or
                 off-premises, provides a way for the factory to send resource requests to a compute resource.
@@ -150,7 +140,7 @@ export default function Page() {
                 <Link href='#execution-point-ep'>Execution Point</Link> and joins a{' '}
                 <Link href='#central-manager'>Central Manager</Link>.
               </li>
-            </List>
+            </UnorderedList>
           </Grid>
           <Grid size={{ xs: 12, lg: 5 }}>
             <Diagram
@@ -161,16 +151,16 @@ export default function Page() {
             />
           </Grid>
         </Grid>
-      </Panel>
+      </Entry>
 
-      <Panel>
+      <Entry>
         <Grid container spacing={3} alignItems='center'>
           <Grid size={{ xs: 12, lg: 7 }}>
             <Term id='open-science-pool-ospool'>
-              <Link href='https://opensciencegrid.org/about/open_science_pool/'>Open Science Pool (OSPool)</Link>
+              <Link href='https://opensciencegrid.org/about/open_science_pool/' underline='hover'>Open Science Pool (OSPool)</Link>
             </Term>
-            <Text>An environment for any scientist or group doing open science in the US.</Text>
-            <List>
+            <Paragraph>An environment for any scientist or group doing open science in the US.</Paragraph>
+            <UnorderedList>
               <li>
                 Any campus, group, or collaboration can attach an access point to the OSPool and receive a share of
                 the resources.
@@ -180,7 +170,7 @@ export default function Page() {
                 Users can Bring Your Own Resources (BYOR) to utilize their own resources (such as an XRAC allocation)
                 via the OSPool.
               </li>
-            </List>
+            </UnorderedList>
           </Grid>
           <Grid size={{ xs: 12, lg: 5 }}>
             <Diagram
@@ -191,20 +181,20 @@ export default function Page() {
             />
           </Grid>
         </Grid>
-      </Panel>
+      </Entry>
 
-      <Panel>
+      <Entry>
         <Grid container spacing={3} alignItems='center'>
           <Grid size={{ xs: 12, lg: 7 }}>
             <Term id='open-science-data-federation'>
-              <Link href='https://opensciencegrid.org/docs/data/stashcache/overview/#data-federation-overview'>
+              <Link href='https://opensciencegrid.org/docs/data/stashcache/overview/#data-federation-overview' underline='hover'>
                 Open Science Data Federation (OSDF)
               </Link>
             </Term>
-            <Text>
+            <Paragraph>
               The OSDF is a set of federated origin and cache services that coordinate a namespace for data access.
-            </Text>
-            <List>
+            </Paragraph>
+            <UnorderedList>
               <li>
                 Jobs at an <Link href='#execution-point-ep'>Execution Point</Link> can access data via the OSDF,
                 potentially authorized by an access token.
@@ -217,7 +207,7 @@ export default function Page() {
                 OSG-Operated Access Points provides an origin service which users can place data in or users can
                 attach their own storage to serve as an origin.
               </li>
-            </List>
+            </UnorderedList>
           </Grid>
           <Grid size={{ xs: 12, lg: 5 }}>
             <Diagram
@@ -228,7 +218,7 @@ export default function Page() {
             />
           </Grid>
         </Grid>
-      </Panel>
+      </Entry>
     </ContentPage>
   );
 }

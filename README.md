@@ -68,8 +68,7 @@ pnpm build
 1. checks the remote images the pages declared,
 2. optimizes every image (`next-image-export-optimizer`),
 3. writes the sitemap (`next-sitemap`),
-4. writes the redirect pages (`scripts/generate-redirects.mjs`),
-5. builds the search index (`pagefind`).
+4. writes the redirect pages (`scripts/generate-redirects.mjs`).
 
 Running `next build` directly skips all of that. To look at the result, serve `out/` with any static server, for example `npx serve out`.
 

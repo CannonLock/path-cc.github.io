@@ -2,6 +2,7 @@ import ExportedImage from 'next-image-export-optimizer';
 import { Box, Container, Grid, IconButton, Link, Typography } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import YouTubeIcon from '@mui/icons-material/YouTube';
+import { YOUTUBE_CHANNEL } from '@/utils/youtube';
 
 /** The footer's link columns. */
 const FOOTER_LINKS: {
@@ -42,8 +43,15 @@ const FOOTER_LINKS: {
 
 const SOCIAL = [
   { href: 'https://github.com/path-cc/path-cc.github.io', label: 'PATh on GitHub', Icon: GitHubIcon },
-  { href: 'https://www.youtube.com/channel/UCd1UBXmZIgB4p85t2tu-gLw', label: 'PATh on YouTube', Icon: YouTubeIcon },
+  { href: YOUTUBE_CHANNEL, label: 'PATh on YouTube', Icon: YouTubeIcon },
 ];
+
+/**
+ * Room on the right of the bottom strip for the support button, which floats
+ * over the lower right corner of the window (`SupportWidget`). It shrinks as
+ * the margin beside the `xl` container (1536px) grows to hold the button.
+ */
+const SUPPORT_WIDGET_CLEARANCE = 'max(0px, 172px - max(0px, (100vw - 1536px) / 2))';
 
 /**
  * The site footer: the PATh logo and link columns on the brand red, then the
@@ -51,12 +59,19 @@ const SOCIAL = [
  */
 export default function Footer() {
   return (
-    <Box component='footer' sx={{ mt: 'auto', color: 'primary.contrastText' }}>
+    <Box
+      component='footer'
+      sx={{
+        mt: 'auto',
+        color: 'primary.contrastText',
+        '& a:focus-visible, & a.Mui-focusVisible': { outlineColor: 'currentcolor' },
+      }}
+    >
       <Box sx={{ bgcolor: 'primary.main' }}>
         <Container maxWidth='xl' sx={{ py: 4 }}>
           <Grid container spacing={4} justifyContent='center' alignItems='center'>
             <Grid size='auto' sx={{ display: { xs: 'none', md: 'flex' } }}>
-              <Link href='/' aria-label='PATh home' sx={{ display: 'inline-flex' }}>
+              <Link href='/' aria-label='PATh home' underline='none' sx={{ display: 'inline-flex' }}>
                 <ExportedImage
                   src='/images/logo/Logo_Round_Med.png'
                   alt='PATh logo'
@@ -98,9 +113,10 @@ export default function Footer() {
               flexDirection: { xs: 'column', md: 'row' },
               alignItems: { xs: 'flex-start', md: 'center' },
               gap: 3,
+              pr: { md: SUPPORT_WIDGET_CLEARANCE },
             }}
           >
-            <Link href='https://www.nsf.gov/cise/oac' sx={{ display: 'inline-flex', flexShrink: 0 }}>
+            <Link href='https://www.nsf.gov/cise/oac' underline='none' sx={{ display: 'inline-flex', flexShrink: 0 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src='/images/logo/nsf-logo.svg' alt='NSF Logo' width={70} height={70} />
             </Link>

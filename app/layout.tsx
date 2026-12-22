@@ -10,6 +10,7 @@ import "./globals.css"
 import Header, { type NavigationItem } from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics, { GoogleAnalytics } from "@/components/Analytics";
+import SupportWidget from "@/components/SupportWidget";
 import { siteConfig } from "@/site.config";
 import HomeAnnouncement from "./_components/HomeAnnouncement";
 import HomeOnly from "./_components/HomeOnly";
@@ -90,6 +91,7 @@ export default function RootLayout({
 			{process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID &&
 				<GoogleAnalytics id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} />
 			}
+			<SupportWidget />
 			<AppRouterCacheProvider>
 				{/*
 					ThemeProvider has to wrap CssBaseline and the body Box, not just the
@@ -103,13 +105,8 @@ export default function RootLayout({
 							<HomeAnnouncement />
 						</HomeOnly>
 						<Header pages={pages} />
-						{/*
-							What Pagefind indexes: the page, minus the header and footer. Each
-							page or section layout renders its own `<main>` inside this.
-						*/}
-						<Box data-pagefind-body sx={{ display: 'contents' }}>
-							{children}
-						</Box>
+						{/* Each page or section layout renders its own `<main>`. */}
+						{children}
 						<Footer />
 					</Box>
 				</ThemeProvider>

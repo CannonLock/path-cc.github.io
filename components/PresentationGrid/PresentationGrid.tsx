@@ -1,9 +1,6 @@
 'use client';
 
-import {
-  PresentationCard,
-  type BackendPresentation,
-} from '@chtc/web-components/content';
+import type { BackendPresentation } from '@chtc/web-components/content';
 import {
   Box,
   Button,
@@ -18,6 +15,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useEffect, useMemo, useState } from 'react';
+import PresentationCard from '@/components/PresentationCard';
 
 /** Every keyword in use, alphabetically. */
 function getAllKeywords(presentations: BackendPresentation[]): string[] {
@@ -158,12 +156,7 @@ export function PresentationGrid({
             key={presentation.slug.join('/')}
             size={{ xs: 12, md: 6, lg: 4 }}
           >
-            <PresentationCard
-              href={`/presentations/${presentation.slug.join('/')}/`}
-              presentation={presentation}
-              cardSx={{ width: '100%', height: '100%' }}
-              maxDescriptionHeight={'4.5em'}
-            />
+            <PresentationCard presentation={presentation} />
           </Grid>
         ))}
       </Grid>

@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import NextLink from "next/link";
 import Toolbar from "@mui/material/Toolbar";
-import SiteSearch from '@/components/SiteSearch';
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
@@ -19,6 +18,7 @@ import IconButton from "@mui/material/IconButton";
 
 import Title from "@/components/Header/Title";
 import { NavigationItem } from "@/components/Header";
+import { YOUTUBE_CHANNEL } from "@/utils/youtube";
 
 // Render dropdowns above the sticky AppBar (zIndex.appBar === 1100).
 const MENU_ZINDEX = 1300;
@@ -74,9 +74,10 @@ const topButtonSx = {
  * A navigation node that may contain children. At the top level it renders as a
  * bar button with a downward caret; nested inside a dropdown it renders as a
  * menu item with a rightward caret that opens a flyout submenu. Leaf nodes are
- * plain anchor links. Recurses to arbitrary depth.
+ * plain anchor links; following one closes every menu it is in. Recurses to
+ * arbitrary depth.
  */
-const NavNode = ({ item, top = false }: { item: NavigationItem; top?: boolean }) => {
+const NavNode = ({ item, top = false, onNavigate }: { item: NavigationItem; top?: boolean; onNavigate?: () => void }) => {
 	const hasChildren = !!item.children?.length;
 	const anchorRef = useRef<HTMLElement | null>(null);
 	const listRef = useRef<HTMLUListElement | null>(null);
@@ -92,13 +93,24 @@ const NavNode = ({ item, top = false }: { item: NavigationItem; top?: boolean })
 		});
 	};
 
+	const closeAll = () => {
+		close();
+		onNavigate?.();
+	};
+
 	if (!hasChildren) {
 		return top ? (
 			<Button component={NextLink} href={item.path ?? '#'} sx={topButtonSx}>
 				{item.label}
 			</Button>
 		) : (
-			<MenuItem component={NextLink} href={item.path ?? '#'} sx={{ fontWeight: 600, fontSize: '0.9rem' }}>
+			<MenuItem
+				component={NextLink}
+				href={item.path ?? '#'}
+				// After the click has been handled, so the link is still in the page while the browser follows it.
+				onClick={() => setTimeout(closeAll, 0)}
+				sx={{ fontWeight: 600, fontSize: '0.9rem' }}
+			>
 				<ListItemText primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }}>{item.label}</ListItemText>
 			</MenuItem>
 		);
@@ -151,7 +163,7 @@ const NavNode = ({ item, top = false }: { item: NavigationItem; top?: boolean })
 				<Paper elevation={0} sx={{ minWidth: 240, borderRadius: 0, border: 1, borderColor: 'divider', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
 					<MenuList dense ref={listRef}>
 						{item.children!.map((child) => (
-							<NavNode key={child.label + (child.path ?? '')} item={child} />
+							<NavNode key={child.label + (child.path ?? '')} item={child} onNavigate={closeAll} />
 						))}
 					</MenuList>
 				</Paper>
@@ -166,8 +178,6 @@ const PARTNERS = [
 	{ href: 'https://osg-htc.org/', src: '/images/logo/OSG-logo-no-text.svg', alt: 'OSG', width: 81, height: 40 },
 ];
 
-const YOUTUBE = 'https://www.youtube.com/channel/UCd1UBXmZIgB4p85t2tu-gLw';
-
 const DesktopHeader = ({ pages }: { pages: NavigationItem[] }) => {
 	return (
 		<Toolbar disableGutters sx={{ py: 1 }}>
@@ -180,14 +190,11 @@ const DesktopHeader = ({ pages }: { pages: NavigationItem[] }) => {
 						<NavNode key={page.label} item={page} top />
 					))}
 				</Box>
-				<Box sx={{ ml: 'auto', flex: '0 0 auto' }}>
-					<SiteSearch variant="inline" />
-				</Box>
-				<Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 1 }}>
+				<Box sx={{ ml: 'auto', display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 1 }}>
 					<IconButton component={NextLink} href="/contact/" aria-label="Contact PATh" sx={{ color: 'primary.main' }}>
 						<PhoneIcon sx={{ fontSize: 28 }} />
 					</IconButton>
-					<IconButton href={YOUTUBE} aria-label="PATh on YouTube" sx={{ color: 'primary.main' }}>
+					<IconButton href={YOUTUBE_CHANNEL} aria-label="PATh on YouTube" sx={{ color: 'primary.main' }}>
 						<YouTubeIcon fontSize="large" />
 					</IconButton>
 					<Box sx={{ alignSelf: 'stretch', my: 1, borderLeft: 1, borderColor: 'divider' }} />

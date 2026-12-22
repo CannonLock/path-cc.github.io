@@ -1,5 +1,5 @@
 /** Institutions that contribute to the OSG through a CC* award, by name. */
-export const CC_STAR_SITES: { name: string; href: string }[] = [
+export const CC_STAR_SITES: { name: string; href?: string }[] = [
   { name: 'American Museum of Natural History', href: 'https://www.amnh.org/research/computational-sciences' },
   { name: 'Arizona State University', href: 'https://www.asu.edu/' },
   { name: 'Clarkson University', href: 'https://sites.clarkson.edu/acres/' },
@@ -12,7 +12,7 @@ export const CC_STAR_SITES: { name: string; href: string }[] = [
   { name: 'Lamar University', href: 'https://lamar.edu' },
   { name: 'Langston University', href: 'https://langston.edu/' },
   { name: 'Lehigh University', href: 'https://www1.lehigh.edu/' },
-  { name: 'Louisiana State University', href: 'http://www.hpc.lsu.edu/about/index.php' },
+  { name: 'Louisiana State University' },
   { name: 'Louisiana State University Health Sciences Center', href: 'https://www.lsuhsc.edu/' },
   { name: 'Michigan State University', href: 'https://www.msu.edu/' },
   { name: 'Nevada System of Higher Education', href: 'https://nshe.nevada.edu/' },

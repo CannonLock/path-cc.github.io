@@ -7,7 +7,7 @@ publish: true
 
 The high throughput computing capabilities provided by HTCondor and the OSG Consortium’s Fabric of Services have a rich history of advancing all domains of research. From detecting gravitational waves caused by ancient black hole collisions, to hunting viral variants of COVID-19 –– browse the collection of articles below to discover just what’s possible with high throughput computing.
 
-- **[Introducing the PATh Facility: A Unique Distributed High Throughput Computing Service](/news/2022-06-01-PATh-Facility/)** ( 2022 )
+- **[Introducing the PATh Facility: A Unique Distributed High Throughput Computing Service](/news/2022/06/01/PATh-Facility/)** ( 2022 )
 
 <!-- user-stories -->
 

@@ -1,7 +1,7 @@
 'use client';
 
-import NextLink from 'next/link';
 import { createTheme, responsiveFontSizes, type Theme } from '@mui/material/styles';
+import SiteLink from '@/components/SiteLink';
 
 /** The PATh brand red, used for links, the footer and every accent. */
 export const BRAND_RED = '#d41041';
@@ -9,6 +9,9 @@ export const BRAND_RED = '#d41041';
 export const BRAND_RED_DARK = '#a50c32';
 /** The grey the brand uses for body copy. */
 export const BRAND_STEEL = '#5C5A5A';
+
+/** Marks the element that has keyboard focus. */
+const FOCUS_OUTLINE = { outline: `2px solid ${BRAND_RED_DARK}`, outlineOffset: '2px' } as const;
 
 /** The brand's typeface is the platform Helvetica, with Arial behind it. */
 const FONT_STACK = [
@@ -22,7 +25,7 @@ const FONT_STACK = [
 
 /**
  * The PATh theme: the brand palette and type on the same structure the
- * `@chtc/web-components` themes share (next/link wiring for links and
+ * `@chtc/web-components` themes share (`SiteLink` behind links and
  * buttons, responsive heading sizes), plus the presentation layer every site
  * in the family uses — softer surfaces, rounded shapes, no all-caps buttons —
  * so MUI components site-wide pick it up. The shared content components
@@ -58,16 +61,34 @@ const baseTheme = responsiveFontSizes(
 const theme = createTheme(baseTheme, {
   components: {
     MuiLink: {
-      // Internal links navigate client-side; underline only on hover.
-      defaultProps: { component: NextLink, underline: 'hover' },
+      // A link in running text is underlined. Titles, cards and menus, where
+      // the setting already says "link", pass `underline='hover'` or `'none'`.
+      defaultProps: { component: SiteLink, underline: 'always' },
+      styleOverrides: {
+        root: ({ ownerState }: { ownerState: { color?: unknown } }) => ({
+          textUnderlineOffset: '0.15em',
+          textDecorationColor: 'currentcolor',
+          // Long addresses wrap instead of leaving their container.
+          overflowWrap: 'break-word',
+          ...((ownerState.color === undefined || ownerState.color === 'primary') && {
+            '&:hover': { color: BRAND_RED_DARK },
+          }),
+          '&:focus-visible': { ...FOCUS_OUTLINE, borderRadius: 2 },
+        }),
+      },
+    },
+    MuiTypography: {
+      // Subtitles are text; a heading names its level with `component`.
+      defaultProps: { variantMapping: { subtitle1: 'p', subtitle2: 'p' } },
     },
     MuiButtonBase: {
       // Route any `<Button href>` / `<IconButton href>` / clickable
-      // ButtonBase through next/link. Set via the theme (not a per-call
+      // ButtonBase through `SiteLink`. Set via the theme (not a per-call
       // `component` prop) so it also works from Server Components without
       // passing a function across the RSC boundary. External and mailto
       // hrefs fall back to a normal anchor.
-      defaultProps: { LinkComponent: NextLink },
+      defaultProps: { LinkComponent: SiteLink },
+      styleOverrides: { root: { '&.Mui-focusVisible': FOCUS_OUTLINE } },
     },
     MuiButton: {
       defaultProps: { disableElevation: true },
@@ -79,18 +100,19 @@ const theme = createTheme(baseTheme, {
         }),
       },
     },
+    // Rows of a menu or drawer touch its edges, so their outline is drawn inside them.
+    MuiMenuItem: {
+      styleOverrides: { root: { '&.Mui-focusVisible': { ...FOCUS_OUTLINE, outlineOffset: '-2px' } } },
+    },
+    MuiListItemButton: {
+      styleOverrides: { root: { '&.Mui-focusVisible': { ...FOCUS_OUTLINE, outlineOffset: '-2px' } } },
+    },
     MuiCard: {
       defaultProps: { elevation: 0 },
       styleOverrides: {
         root: ({ theme }: { theme: Theme }) => ({
           borderRadius: theme.shape.borderRadius,
           border: `1px solid ${theme.palette.divider}`,
-          transition: 'box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease',
-          '&:hover': {
-            transform: 'translateY(-3px)',
-            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.10)',
-            borderColor: 'transparent',
-          },
         }),
       },
     },
@@ -110,7 +132,8 @@ const theme = createTheme(baseTheme, {
     },
     MuiTableCell: {
       styleOverrides: {
-        head: { fontWeight: 700 },
+        root: { verticalAlign: 'top', lineHeight: 1.5 },
+        head: ({ theme }: { theme: Theme }) => ({ fontWeight: 700, backgroundColor: theme.palette.grey[100] }),
       },
     },
   },

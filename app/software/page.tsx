@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import ExportedImage from 'next-image-export-optimizer';
-import { Box, Button, Link, Stack, Typography } from '@mui/material';
+import { Box, Button, Link, Typography } from '@mui/material';
+import ButtonRow from '@/components/ButtonRow';
+import Panel from '@/components/Panel';
+import { Paragraph } from '@/components/Prose';
 import ServiceLayout from '@/components/ServiceLayout';
 import { listingMetadata } from '@/utils/metadata';
 
@@ -23,12 +26,9 @@ type ProviderProps = {
 /** A software provider: its logo, name and summary in a bordered box. */
 function Provider({ name, href, logo, children }: ProviderProps) {
   return (
-    <Box
+    <Panel
+      variant='outlined'
       sx={{
-        border: 1,
-        borderColor: 'divider',
-        borderRadius: 2,
-        p: 3,
         mb: 3,
         display: 'grid',
         gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)',
@@ -36,7 +36,7 @@ function Provider({ name, href, logo, children }: ProviderProps) {
         alignItems: 'center',
       }}
     >
-      <Link href={href} sx={{ display: 'block', lineHeight: 0 }}>
+      <Link href={href} underline='none' sx={{ display: 'block', lineHeight: 0 }}>
         <ExportedImage
           src={logo.src}
           alt={logo.alt}
@@ -52,9 +52,9 @@ function Provider({ name, href, logo, children }: ProviderProps) {
             {name}
           </Link>
         </Typography>
-        <Typography sx={{ lineHeight: 1.7, fontSize: 'inherit' }}>{children}</Typography>
+        <Paragraph sx={{ mb: 0 }}>{children}</Paragraph>
       </Box>
-    </Box>
+    </Panel>
   );
 }
 
@@ -78,14 +78,14 @@ function Product({ name, href, description, actions }: ProductProps) {
           name
         )}
       </Typography>
-      <Typography sx={{ lineHeight: 1.7, mb: 1.5, fontSize: 'inherit' }}>{description}</Typography>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} alignItems={{ xs: 'stretch', sm: 'flex-start' }}>
+      <Paragraph>{description}</Paragraph>
+      <ButtonRow>
         {actions.map((action) => (
           <Button key={action.href} variant='contained' href={action.href}>
             {action.label}
           </Button>
         ))}
-      </Stack>
+      </ButtonRow>
     </Box>
   );
 }
@@ -114,7 +114,7 @@ export default function SoftwarePage() {
         />
         <Product
           name='HTCondor-CE'
-          href='https://htcondor.org/htcondor/download/'
+          href='https://htcondor.org/htcondor-ce/download/'
           description={`The HTCondor-CE software is a Compute Entrypoint (CE) based on HTCondor for sites that are part of a larger computing grid (e.g. European Grid Infrastructure, Open Science Grid). As such, HTCondor-CE serves as a "door" for incoming resource allocation requests (RARs) — it handles authorization and delegation of these requests to a grid site's local batch system. Supported batch systems include Grid Engine, HTCondor, LSF, PBS Pro/Torque, and Slurm.`}
           actions={[{ label: 'Install HTCondor-CE', href: 'https://htcondor.org/htcondor-ce/download/' }]}
         />
@@ -138,16 +138,16 @@ export default function SoftwarePage() {
           name='Data Cache'
           description='OSDF Caches transfer data to clients such as jobs or users. A set of caches are operated across the OSG for the benefit of nearby sites; in addition, each site may run its own cache in order to reduce the amount of data transferred over the WAN.'
           actions={[
-            { label: 'Install from Container', href: 'https://osg-htc.org/docs/data/stashcache/run-stashcache-container/' },
-            { label: 'Install from RPM', href: 'https://osg-htc.org/docs/data/stashcache/install-cache/' },
+            { label: 'Install from Container', href: 'https://osg-htc.org/docs/data/osdf/install-cache-container/' },
+            { label: 'Install from RPM', href: 'https://osg-htc.org/docs/data/osdf/install-cache-rpm/' },
           ]}
         />
         <Product
           name='Data Origin'
           description="Origins store copies of users' data. Each community (or experiment) needs to run one origin to export its data via the federation."
           actions={[
-            { label: 'Install from Container', href: 'https://osg-htc.org/docs/data/stashcache/run-stash-origin-container/' },
-            { label: 'Install from RPM', href: 'https://osg-htc.org/docs/data/stashcache/install-origin/' },
+            { label: 'Install from Container', href: 'https://osg-htc.org/docs/data/osdf/install-origin-container/' },
+            { label: 'Install from RPM', href: 'https://osg-htc.org/docs/data/osdf/install-origin-rpm/' },
           ]}
         />
       </Products>

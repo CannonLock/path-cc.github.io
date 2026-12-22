@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import { Card, CardContent, Grid, Link, Typography } from '@mui/material';
+import { Box, Card, CardContent, Grid, Link, Typography } from '@mui/material';
 import ContentPage from '@/components/ContentPage';
+import DateLabel from '@/components/DateLabel';
 import DocumentContent from '@/components/DocumentContent';
 import { listingMetadata } from '@/utils/metadata';
-import { formatGilDate, getGilDocuments } from './_lib/documents';
+import { getGilDocuments } from './_lib/documents';
 
 export const metadata: Metadata = listingMetadata(
   'GIL Reporting',
@@ -26,9 +27,9 @@ export default function GilPage() {
                     {document.title}
                   </Link>
                 </Typography>
-                <Typography variant='subtitle2' color='text.secondary' sx={{ mb: 1.5 }}>
-                  {formatGilDate(document.date)}
-                </Typography>
+                <Box sx={{ mb: 1.5 }}>
+                  <DateLabel date={document.date} />
+                </Box>
                 <DocumentContent source={document.excerpt} format={document.format} />
               </CardContent>
             </Card>

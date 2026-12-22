@@ -1,12 +1,7 @@
 /** The fixed lists the home page renders: maps, service order, videos and partners. */
 
-/** The last day (exclusive, UTC) the Nobel Prize announcement leads the page. */
-export const NOBEL_BANNER_UNTIL = '2026-11-03';
-
 /** YouTube videos shown as thumbnails under "Documentation & Training". */
 export const VIDEO_IDS = ['D14eMrkZ2gQ', '0JQ8or3lue0', 'azA7-4cPYEY', 'igU0RQFkR20'];
-
-export const youtubeThumbnail = (id: string) => `https://img.youtube.com/vi/${id}/sddefault.jpg`;
 
 export interface MapTile {
   title: string;
@@ -130,17 +125,9 @@ export const PARTNER_ROWS: Partner[][] = [
   ],
 ];
 
-/**
- * Markdown reduced to its words, for card excerpts: links keep their text,
- * images, emphasis markers and HTML tags are dropped.
- */
-export function plainText(markdown: string | undefined): string {
-  if (!markdown) return '';
-  return markdown
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, '')
-    .replace(/(\*\*|__|\*|`)/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+/** A block that is a link as a whole: it lifts off the page when hovered or focused. */
+export const HOVER_LIFT = {
+  borderRadius: '6px',
+  transition: 'box-shadow .15s ease-in-out',
+  '&:hover, &:focus-visible': { boxShadow: '0 0.5rem 1rem rgba(0, 0, 0, 0.15)' },
+} as const;

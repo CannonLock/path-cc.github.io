@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { listingMetadata } from '@/utils/metadata';
+import { SERVICES } from '../_data/services';
 import { getOrgUsage, getProjectRows, getUsageTotals, orNull, retryOnce, type NrpSnapshot } from './_lib/nrpData';
 import NrpView from './view';
 
-const DESCRIPTION =
-  "PATh and National Research Platform (NRP) collaborate and share a common mission to build open cyberinfrastructure and expand services for scientific research affiliated with US academic institutions. Both projects are supported by the National Science Foundation (NSF)'s Office of Advanced Cyberinfrastructure (OAC) award.";
+const service = SERVICES.find((s) => s.href === '/services/nrp/')!;
 
-export const metadata: Metadata = listingMetadata("NRP's Collaboration with PATh", DESCRIPTION, '/services/nrp/');
+export const metadata: Metadata = listingMetadata(service.title, service.excerpt, service.href);
 
 /**
  * The page's data as of the build. The browser fetches live data and falls

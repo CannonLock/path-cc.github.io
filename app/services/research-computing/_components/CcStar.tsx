@@ -1,5 +1,6 @@
-import { Accordion, AccordionDetails, AccordionSummary, Box, Link, Typography } from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { Box, Link } from '@mui/material';
+import AccordionList from '@/components/AccordionList';
+import { UnorderedList } from '@/components/Prose';
 import { CC_STAR_SITES } from './ccStarSites';
 
 /** The OSG map of CC* campuses. */
@@ -18,21 +19,21 @@ export function CcStarMap() {
 /** Every CC* institution, collapsed until opened. */
 export function CcStarInstitutions() {
   return (
-    <Accordion disableGutters variant='outlined' sx={{ mb: 3 }}>
-      <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls='cc-star-institutions' id='cc-star-institutions-heading'>
-        <Typography component='span' sx={{ fontWeight: 600 }}>
-          All CC* Institutions
-        </Typography>
-      </AccordionSummary>
-      <AccordionDetails id='cc-star-institutions'>
-        <Box component='ul' sx={{ pl: 3, m: 0, '& li': { mb: 0.5 } }}>
-          {CC_STAR_SITES.map((site) => (
-            <li key={site.name}>
-              <Link href={site.href}>{site.name}</Link>
-            </li>
-          ))}
-        </Box>
-      </AccordionDetails>
-    </Accordion>
+    <AccordionList
+      id='cc-star-institutions'
+      headingComponent='h5'
+      items={[
+        {
+          title: 'All CC* Institutions',
+          content: (
+            <UnorderedList>
+              {CC_STAR_SITES.map((site) => (
+                <li key={site.name}>{site.href ? <Link href={site.href}>{site.name}</Link> : site.name}</li>
+              ))}
+            </UnorderedList>
+          ),
+        },
+      ]}
+    />
   );
 }

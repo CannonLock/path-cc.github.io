@@ -1,6 +1,7 @@
 import ExportedImage from 'next-image-export-optimizer';
-import { Box, Link, Typography } from '@mui/material';
+import { Box, Link } from '@mui/material';
 import ContentPage from '@/components/ContentPage';
+import { CodeBlock, Heading } from '@/components/Prose';
 import { listingMetadata } from '@/utils/metadata';
 
 export const metadata = listingMetadata(
@@ -24,32 +25,26 @@ const LOGOS = [
 export default function Page() {
   return (
     <ContentPage title='PATh Branding'>
+      <Heading level={2}>Colors</Heading>
       {COLORS.map((color) => (
         <Box key={color.name} sx={{ mb: 3 }}>
-          <Typography variant='h6' component='h2' gutterBottom>
-            {color.name}
-          </Typography>
+          <Heading level={3}>{color.name}</Heading>
           <Box sx={{ width: 100, height: 20, bgcolor: color.swatch, mb: 1 }} />
-          <Box
-            component='pre'
-            sx={{ bgcolor: 'grey.100', borderRadius: 1, p: 2, m: 0, fontSize: '0.875rem', overflowX: 'auto' }}
-          >
+          <CodeBlock>
             <code>{color.values.join('\n')}</code>
-          </Box>
+          </CodeBlock>
         </Box>
       ))}
 
-      <Typography variant='h4' component='h2' sx={{ mt: 6, mb: 2 }}>
-        Logos
-      </Typography>
+      <Heading level={2}>Logos</Heading>
       {LOGOS.map((logo) => (
         <Box key={logo.src} sx={{ mb: 4 }}>
-          <Typography variant='h5' component='h3' gutterBottom>
-            <Link href={logo.src} download>
+          <Heading level={3}>
+            <Link href={logo.src} download underline='hover'>
               {logo.name}
             </Link>
-          </Typography>
-          <Link href={logo.src} download aria-label={`Download the ${logo.name}`} sx={{ display: 'inline-block', width: '50%' }}>
+          </Heading>
+          <Link href={logo.src} download aria-label={`Download the ${logo.name}`} underline='none' sx={{ display: 'inline-block', width: '50%' }}>
             <ExportedImage
               src={logo.src}
               alt='PATh Logo'

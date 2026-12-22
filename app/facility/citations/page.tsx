@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
-import { Box, Link, Typography } from '@mui/material';
+import { Link } from '@mui/material';
 import ContentPage from '@/components/ContentPage';
+import { OrderedList, Paragraph, Quote } from '@/components/Prose';
 import { listingMetadata } from '@/utils/metadata';
 
 const TITLE = 'Acknowledging the PATh Facility';
@@ -25,45 +25,37 @@ const REFERENCES: { text: string; doi: string }[] = [
   { text: 'PATh Facility. (2022).', doi: 'https://doi.org/10.21231/k4r7-s230' },
 ];
 
-function Panel({ children }: { children: ReactNode }) {
-  return (
-    <Box sx={{ bgcolor: 'grey.100', borderLeft: 4, borderColor: 'primary.main', borderRadius: 1, px: 3, py: 2, my: 3 }}>
-      {children}
-    </Box>
-  );
-}
-
 export default function CitationsPage() {
   return (
     <ContentPage title={TITLE}>
-      <Typography sx={{ lineHeight: 1.7 }}>
+      <Paragraph>
         Papers, presentations, and other publications that feature research that benefited from the PATh Facility
         resources, services and/or staff expertise should cite the following articles and DOIs:
-      </Typography>
-      <Panel>
-        <Box component='ol' sx={{ m: 0, pl: 3, '& li': { mb: 1.5, lineHeight: 1.7 }, '& li:last-child': { mb: 0 } }}>
+      </Paragraph>
+      <Quote>
+        <OrderedList>
           {REFERENCES.map((reference) => (
             <li key={reference.doi}>
               {reference.text} <Link href={reference.doi}>{reference.doi}</Link>
             </li>
           ))}
-        </Box>
-      </Panel>
-      <Typography sx={{ lineHeight: 1.7 }}>and include in the text the following acknowledgement:</Typography>
-      <Panel>
-        <Typography sx={{ lineHeight: 1.7 }}>
+        </OrderedList>
+      </Quote>
+      <Paragraph>and include in the text the following acknowledgement:</Paragraph>
+      <Quote>
+        <Paragraph>
           This research was done using services provided by the PATh Facility [1,2,3,4], which is supported by the
-          National Science Foundation award #1836650.
-        </Typography>
-      </Panel>
-      <Typography sx={{ lineHeight: 1.7, mb: 2 }}>
+          National Science Foundation award #2030508.
+        </Paragraph>
+      </Quote>
+      <Paragraph>
         For acknowledgments of the OSG Consortium, see{' '}
         <Link href='https://osg-htc.org/acknowledging'>https://osg-htc.org/acknowledging</Link>
-      </Typography>
-      <Typography sx={{ lineHeight: 1.7 }}>
+      </Paragraph>
+      <Paragraph>
         For your convenience, <Link href='/assets/path.bib'>a BibTex file containing the above four references</Link>{' '}
         has been provided.
-      </Typography>
+      </Paragraph>
     </ContentPage>
   );
 }

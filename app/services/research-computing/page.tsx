@@ -13,7 +13,7 @@ const base = listingMetadata(service.title, service.excerpt, service.href);
 /** The OSG site carries the primary copy of this page. */
 export const metadata: Metadata = {
   ...base,
-  alternates: { canonical: 'https://osg-htc.org/campus-cyberinfrastructure.html' },
+  alternates: { canonical: 'https://osg-htc.org/campus-cyberinfrastructure/' },
 };
 
 const TOC: TocItem[] = [

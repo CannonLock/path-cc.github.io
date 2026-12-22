@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import ContentPage from '@/components/ContentPage';
+import Panel from '@/components/Panel';
+import { Heading, Paragraph } from '@/components/Prose';
 import { listingMetadata } from '@/utils/metadata';
 
 export const metadata: Metadata = listingMetadata(
@@ -10,6 +12,8 @@ export const metadata: Metadata = listingMetadata(
   '/credit-account-charges/'
 );
 
+const PROSE_WIDTH = { maxWidth: 900 } as const;
+
 function ChargeTable({ head, rows }: { head: [string, string]; rows: [string, string][] }) {
   return (
     <TableContainer sx={{ maxWidth: 640, mb: 2 }}>
@@ -17,7 +21,7 @@ function ChargeTable({ head, rows }: { head: [string, string]; rows: [string, st
         <TableHead>
           <TableRow>
             {head.map((cell) => (
-              <TableCell key={cell} sx={{ fontWeight: 700, bgcolor: 'grey.100' }}>
+              <TableCell key={cell}>
                 {cell}
               </TableCell>
             ))}
@@ -36,17 +40,11 @@ function ChargeTable({ head, rows }: { head: [string, string]; rows: [string, st
   );
 }
 
-function P({ children }: { children: ReactNode }) {
-  return <Typography sx={{ lineHeight: 1.7, mb: 2, maxWidth: 900 }}>{children}</Typography>;
-}
-
 /** A shaded band for the additional charges. */
 function Band({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Box component='section' sx={{ bgcolor: 'grey.100', borderRadius: 2, p: { xs: 2, md: 3 }, my: 3 }}>
-      <Typography component='h3' variant='h5' sx={{ mb: 2 }}>
-        {title}
-      </Typography>
+    <Panel component='section' sx={{ my: 3 }}>
+      <Heading level={3}>{title}</Heading>
       <Box
         sx={{
           display: 'grid',
@@ -57,45 +55,21 @@ function Band({ title, children }: { title: string; children: ReactNode }) {
       >
         {children}
       </Box>
-    </Box>
-  );
-}
-
-function H2({ children }: { children: ReactNode }) {
-  return (
-    <Typography component='h2' variant='h4' sx={{ mt: 6, mb: 2 }}>
-      {children}
-    </Typography>
-  );
-}
-
-function H3({ children }: { children: ReactNode }) {
-  return (
-    <Typography component='h3' variant='h5' sx={{ mt: 3, mb: 1.5 }}>
-      {children}
-    </Typography>
-  );
-}
-
-function H4({ children }: { children: ReactNode }) {
-  return (
-    <Typography component='h4' variant='h6' sx={{ mb: 1 }}>
-      {children}
-    </Typography>
+    </Panel>
   );
 }
 
 export default function CreditAccountChargesPage() {
   return (
     <ContentPage title='Charges' maxWidth='lg'>
-      <P>
+      <Paragraph sx={PROSE_WIDTH}>
         Credits may be requested and used under the CPU Credit category or the GPU Credit category. Credits are
         specific to each node type – CPU Credits are not transferable to GPU Credits, and vice-versa. CPU Credit
         charges are defined by a combination of per-job cores and memory request, while GPU Credit charges are defined
         by a combination of per-job GPU, CPU, and memory request.
-      </P>
+      </Paragraph>
 
-      <H2>CPU Credits</H2>
+      <Heading level={2}>CPU Credits</Heading>
       <ChargeTable
         head={['Cores per job', 'Credit charge per core hour']}
         rows={[
@@ -105,15 +79,15 @@ export default function CreditAccountChargesPage() {
           ['>32', '2.0'],
         ]}
       />
-      <P>
+      <Paragraph sx={PROSE_WIDTH}>
         When running on a resource with hyperthreaded cores, a 40% discount is applied; e.g., 1 hyperthreaded core for
         1 hour costs 0.6 credits.
-      </P>
+      </Paragraph>
 
       <Band title='Additional CPU Credit Charge'>
         <Box>
-          <H4>Memory Per Core</H4>
-          <P>When more than 2GB per core of memory is requested by the job, there’s an additional per-GB charge for memory.</P>
+          <Heading level={4}>Memory Per Core</Heading>
+          <Paragraph sx={PROSE_WIDTH}>When more than 2GB per core of memory is requested by the job, there’s an additional per-GB charge for memory.</Paragraph>
           <ChargeTable
             head={['Memory (GB) per job', 'Credit charge per hour, per GB']}
             rows={[
@@ -127,14 +101,14 @@ export default function CreditAccountChargesPage() {
         </Box>
       </Band>
 
-      <H3>CPU Credit Example</H3>
-      <P>
+      <Heading level={3}>CPU Credit Example</Heading>
+      <Paragraph sx={PROSE_WIDTH}>
         If an 8 core job requests 128 GB of RAM, there is an additional charge for 128 – (8 * 2) = 112 GB of RAM. If
         the job ran for an hour, it would use 0.375 * 112 = 42 credits total for memory and 1.2 * 8 = 9.6 credits for
         CPU.
-      </P>
+      </Paragraph>
 
-      <H2>GPU Credits</H2>
+      <Heading level={2}>GPU Credits</Heading>
       <ChargeTable
         head={['GPUs per job', 'Credit charge per GPU hour']}
         rows={[
@@ -147,11 +121,11 @@ export default function CreditAccountChargesPage() {
 
       <Band title='Additional GPU Credit Charge'>
         <Box>
-          <H4>CPUS per GPU</H4>
-          <P>
+          <Heading level={4}>CPUS per GPU</Heading>
+          <Paragraph sx={PROSE_WIDTH}>
             When more than 16 cores per GPU is requested by the job, there’s an additional per-core charge for the CPU
             cores beyond the nominal.
-          </P>
+          </Paragraph>
           <ChargeTable
             head={['CPUs per GPU', 'Credit charge per hour, per core']}
             rows={[
@@ -162,11 +136,11 @@ export default function CreditAccountChargesPage() {
           />
         </Box>
         <Box>
-          <H4>Memory per GPU</H4>
-          <P>
+          <Heading level={4}>Memory per GPU</Heading>
+          <Paragraph sx={PROSE_WIDTH}>
             When more than 2 GB per core of memory is requested by the job, there’s an additional per-GB charge for
             memory for the beyond-nominal memory usage.
-          </P>
+          </Paragraph>
           <ChargeTable
             head={['Memory (GB) per job', 'Credit charge per hour, per GB']}
             rows={[
@@ -178,12 +152,12 @@ export default function CreditAccountChargesPage() {
         </Box>
       </Band>
 
-      <H3>GPU Credit Example</H3>
-      <P>
+      <Heading level={3}>GPU Credit Example</Heading>
+      <Paragraph sx={PROSE_WIDTH}>
         If a 1 GPU job requests 256 GB of RAM and 32 cores, there is an additional charge for 256 – (1 * 128) = 128 GB
         of RAM and an additional charge for 32 – (1 * 16) = 16 cores. If the job ran for an hour, it would use 0.012 *
         128 = 1.536 credits total for memory, 0.125 * 16 = 2 credits for CPU, and 1.0 * 1 = 1.0 credits for GPU.
-      </P>
+      </Paragraph>
     </ContentPage>
   );
 }

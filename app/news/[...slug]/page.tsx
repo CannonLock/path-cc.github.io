@@ -1,34 +1,14 @@
 import type { Metadata } from 'next';
-import ExportedImage from 'next-image-export-optimizer';
-import { Article, articleMetadata } from '@chtc/web-components/content';
+import { articleMetadata, formatLongDate } from '@chtc/web-components/content';
+import MarkdownContainer from '@/components/MarkdownContainer';
+import PostLayout from '@/components/PostLayout';
 import { articleHref, getSiteArticle, getSiteArticles } from '@/utils/articles';
 import { getAllNews, getLocalNewsPost } from '@/utils/localNews';
+import { offSiteCanonical } from '@/utils/metadata';
 import { PATH_SITE } from '@/site.config';
-import LocalArticle from '../_components/LocalArticle';
 
 /** Marks where a post lists the published user stories. */
 const USER_STORIES_MARKER = '<!-- user-stories -->';
-
-/** Hosts that are this site; a canonical naming one of them means "this page". */
-const OWN_HOSTS = new Set(['path-cc.io', 'www.path-cc.io']);
-
-/**
- * The article's `canonical_url`, unless it names this site: a canonical
- * pointing at the legacy address of the page itself would name a redirect as
- * the authoritative copy. Syndicated articles keep their off-site canonical;
- * values wrapped in parentheses or padded with whitespace are cleaned up, and
- * anything still unparseable is dropped.
- */
-function offSiteCanonical(raw: string | undefined): string | undefined {
-  const cleaned = raw?.trim().replace(/^\((.*)\)$/, '$1').trim();
-  if (!cleaned) return undefined;
-  try {
-    const url = new URL(cleaned);
-    return OWN_HOSTS.has(url.hostname) ? undefined : url.href;
-  } catch {
-    return undefined;
-  }
-}
 
 export async function generateStaticParams() {
   return (await getAllNews()).map((article) => ({ slug: article.slug }));
@@ -70,16 +50,20 @@ export default async function Page({ params }: Params) {
       ? local.content.replace(USER_STORIES_MARKER, await userStoriesList())
       : local.content;
     return (
-      <LocalArticle
+      <PostLayout
         title={local.title}
-        author={local.author}
-        date={local.date}
-        hideDate={local.hideDate}
-        content={content}
-      />
+        byline={local.author}
+        date={local.hideDate ? undefined : formatLongDate(local.date)}
+      >
+        <MarkdownContainer content={content} />
+      </PostLayout>
     );
   }
 
   const article = await getSiteArticle(slug);
-  return <Article article={article} imageComponent={ExportedImage} />;
+  return (
+    <PostLayout title={article.title} byline={article.author} date={formatLongDate(article.date)}>
+      <MarkdownContainer content={article.content} />
+    </PostLayout>
+  );
 }

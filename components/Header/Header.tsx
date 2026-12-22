@@ -9,7 +9,7 @@ import {NavigationItem} from "@/components/Header";
 
 /**
  * Site header: a white navigation bar, sticky at the top of the viewport,
- * with the PATh logo, the main menu, site search and the partner marks.
+ * with the PATh logo, the main menu and the partner marks.
  */
 const Header = ({pages} : {pages: NavigationItem[]}) => {
 	return (

@@ -13,11 +13,10 @@ import type { Staff } from '@chtc/web-components/content';
  * headshots on chtc.github.io, article and event art on
  * raw.githubusercontent.com — rather than files under `public/`. Anything
  * missing from the list renders at full size straight from the origin, so the
- * pages that show remote images record the URLs they used instead of us
- * maintaining a second hand-written list.
+ * pages that show remote images record the URLs they used.
  *
  * One file per process rather than one shared file: `next build` renders
- * pages in a pool of workers (three of them on this site today), and a
+ * pages in a pool of workers, and a
  * read-modify-write of a single manifest drops whatever a sibling wrote
  * between the read and the write. Each process only ever writes its own
  * shard, so there is nothing to race over.

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Box, Button, Typography } from '@mui/material';
+import { Button, Typography } from '@mui/material';
+import ButtonRow from '@/components/ButtonRow';
 import TocLayout, { type TocItem } from '@/components/TocLayout';
 import { MDX_BODY } from '@/components/MdxBody';
 import { listingMetadata } from '@/utils/metadata';
@@ -17,10 +18,7 @@ const TOC: TocItem[] = [
   {
     name: 'Accessing the PATh Facility',
     href: '#accessing-the-path-facility',
-    children: [
-      { name: 'Solicitations', href: '#solicitations' },
-      { name: 'Dear Colleague Letter', href: '#dear-colleague-letter' },
-    ],
+    children: [{ name: 'Solicitations', href: '#solicitations' }],
   },
   { name: 'Facility Description', href: '#facility-description' },
 ];
@@ -28,22 +26,22 @@ const TOC: TocItem[] = [
 function BelowToc() {
   return (
     <>
-      <Typography component='h2' variant='h6'>
+      <Typography component='h2' variant='h6' sx={{ mb: 1 }}>
         Have PATh Credits?
       </Typography>
-      <Box sx={{ mt: 1 }}>
+      <ButtonRow>
         <Button variant='outlined' href='https://portal.path-cc.io/documentation/overview/account_setup/registration/'>
           Register Now
         </Button>
-      </Box>
-      <Typography component='h2' variant='h6' sx={{ pt: 3 }}>
+      </ButtonRow>
+      <Typography component='h2' variant='h6' sx={{ mt: 3, mb: 1 }}>
         Current User?
       </Typography>
-      <Box sx={{ mt: 1 }}>
+      <ButtonRow>
         <Button variant='outlined' href='https://portal.path-cc.io/documentation/'>
           Facility Documentation
         </Button>
-      </Box>
+      </ButtonRow>
     </>
   );
 }

@@ -1,9 +1,7 @@
-import { Container } from '@mui/material';
-import MiniBarHeading from '@/components/MiniBarHeading';
+import ContentPage from '@/components/ContentPage';
 import { PresentationGrid } from '@/components/PresentationGrid';
 import { getSitePresentations } from '@/utils/presentations';
 import { listingMetadata } from '@/utils/metadata';
-import { siteConfig } from '@/site.config';
 
 export const metadata = listingMetadata(
   'Presentations',
@@ -12,26 +10,11 @@ export const metadata = listingMetadata(
 );
 
 export default async function Page() {
-  // The card falls back to a YouTube thumbnail, which for a talk with no
-  // recording is a broken image; give those the site's share image instead.
-  const presentations = (await getSitePresentations()).map((presentation) =>
-    presentation.thumbnail || presentation.youtubeId
-      ? presentation
-      : {
-          ...presentation,
-          thumbnail: {
-            src: siteConfig.shareImage.url,
-            alt: siteConfig.shareImage.alt,
-          },
-        }
-  );
+  const presentations = await getSitePresentations();
 
   return (
-    <Container maxWidth='xl' sx={{ py: 5 }}>
-      <MiniBarHeading component='h1' variant='h3' sx={{ mb: 4 }}>
-        Presentations
-      </MiniBarHeading>
+    <ContentPage title='Presentations' maxWidth='xl'>
       <PresentationGrid presentations={presentations} />
-    </Container>
+    </ContentPage>
   );
 }

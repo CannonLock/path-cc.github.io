@@ -1,12 +1,8 @@
-import { Box, Container, Grid, Typography } from '@mui/material';
-import ExportedImage from 'next-image-export-optimizer';
-import {
-  EventCard,
-  splitEvents,
-  type BackendEvent,
-  type SiteImageProps,
-} from '@chtc/web-components/content';
-import MiniBarHeading from '@/components/MiniBarHeading';
+import { Box, Grid } from '@mui/material';
+import { splitEvents, type BackendEvent } from '@chtc/web-components/content';
+import ContentPage from '@/components/ContentPage';
+import EventListingCard from '@/components/EventListingCard';
+import { Heading } from '@/components/Prose';
 import { getSiteEvents } from '@/utils/events';
 import { listingMetadata } from '@/utils/metadata';
 
@@ -16,27 +12,29 @@ export const metadata = listingMetadata(
   '/events'
 );
 
-/**
- * Card art at its own shape, so wide logos and banners show whole; art taller
- * than 2:1 is cropped to 2:1. `50cqi` is half the width of the grid cell.
- */
-function EventCardImage({ style, ...props }: SiteImageProps) {
-  return <ExportedImage {...props} style={{ ...style, aspectRatio: 'auto', maxHeight: '50cqi' }} />;
-}
+type EventSectionProps = {
+  title: string;
+  events: BackendEvent[];
+  /** Show the first event as a large card. */
+  featureFirst?: boolean;
+};
 
-function EventGrid({ events }: { events: BackendEvent[] }) {
+function EventSection({ title, events, featureFirst = false }: EventSectionProps) {
+  if (events.length === 0) return null;
   return (
-    <Grid container spacing={2}>
-      {events.map((event) => (
-        <Grid key={event.slug.join('/')} size={{ xs: 12, md: 6 }} sx={{ containerType: 'inline-size' }}>
-          <EventCard
-            href={`/events/${event.slug.join('/')}/`}
-            event={event}
-            imageComponent={EventCardImage}
-          />
-        </Grid>
-      ))}
-    </Grid>
+    <Box component='section' sx={{ mb: 5 }}>
+      <Heading level={2}>{title}</Heading>
+      <Grid container spacing={2}>
+        {events.map((event, index) => (
+          <Grid
+            key={event.slug.join('/')}
+            size={featureFirst && index === 0 ? 12 : { xs: 12, sm: 6, lg: 4 }}
+          >
+            <EventListingCard event={event} headingComponent='h3' featured={featureFirst && index === 0} />
+          </Grid>
+        ))}
+      </Grid>
+    </Box>
   );
 }
 
@@ -44,27 +42,9 @@ export default async function Page() {
   const { upcoming, past } = splitEvents(await getSiteEvents());
 
   return (
-    <Container maxWidth='xl' sx={{ py: 5 }}>
-      <MiniBarHeading component='h1' variant='h3' sx={{ mb: 4 }}>
-        Events
-      </MiniBarHeading>
-      {upcoming.length > 0 && (
-        <Box mb={5}>
-          <Typography variant='h4' component='h2' mb={2}>
-            Upcoming Events
-          </Typography>
-          <EventGrid events={upcoming} />
-        </Box>
-      )}
-
-      {past.length > 0 && (
-        <>
-          <Typography variant='h4' component='h2' color='text.secondary' mb={2}>
-            Past Events
-          </Typography>
-          <EventGrid events={past} />
-        </>
-      )}
-    </Container>
+    <ContentPage title='Events' maxWidth='xl'>
+      <EventSection title='Upcoming Events' events={upcoming} featureFirst />
+      <EventSection title='Past Events' events={past} featureFirst={upcoming.length === 0} />
+    </ContentPage>
   );
 }

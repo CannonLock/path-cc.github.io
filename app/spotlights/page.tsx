@@ -1,6 +1,6 @@
-import { Container, Grid } from '@mui/material';
+import { Grid } from '@mui/material';
 import ArticleListingCard from '@/components/ArticleListingCard';
-import MiniBarHeading from '@/components/MiniBarHeading';
+import ContentPage from '@/components/ContentPage';
 import { getSiteArticles } from '@/utils/articles';
 import { listingMetadata } from '@/utils/metadata';
 
@@ -14,17 +14,14 @@ export default async function Page() {
   const stories = await getSiteArticles('user');
 
   return (
-    <Container maxWidth='xl' sx={{ py: 5 }}>
-      <MiniBarHeading component='h1' variant='h3' sx={{ mb: 4 }}>
-        User Spotlights
-      </MiniBarHeading>
+    <ContentPage title='User Spotlights' maxWidth='xl'>
       <Grid container spacing={2}>
-        {stories.map((article) => (
-          <Grid key={article.slug.join('/')} size={{ xs: 12, sm: 6, lg: 4 }}>
-            <ArticleListingCard article={article} />
+        {stories.map((article, index) => (
+          <Grid key={article.slug.join('/')} size={index === 0 ? 12 : { xs: 12, sm: 6, lg: 4 }}>
+            <ArticleListingCard article={article} featured={index === 0} />
           </Grid>
         ))}
       </Grid>
-    </Container>
+    </ContentPage>
   );
 }

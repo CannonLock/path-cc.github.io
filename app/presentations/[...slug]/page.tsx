@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { Box, Container, Typography } from '@mui/material';
+import { notFound } from 'next/navigation';
+import ExportedImage from 'next-image-export-optimizer';
+import { Box, Link } from '@mui/material';
 import {
-  Presentation,
+  formatLongDate,
   isoDate,
   openGraphDefaults,
   pageTitle,
@@ -9,7 +11,13 @@ import {
   summarize,
   twitterDefaults,
 } from '@chtc/web-components/content';
+import MarkdownContainer from '@/components/MarkdownContainer';
+import PostLayout from '@/components/PostLayout';
+import { KeywordChips } from '@/components/PresentationCard';
+import { Heading, UnorderedList } from '@/components/Prose';
 import { getSitePresentation, getSitePresentations } from '@/utils/presentations';
+import { BODY_IMAGE_SIZES, CONTENT_IMAGE_STYLE, FALLBACK_IMAGE_SIZE } from '@/utils/images';
+import { youtubeThumbnail } from '@/utils/youtube';
 import { PATH_SITE } from '@/site.config';
 
 type Params = { params: Promise<{ slug: string[] }> };
@@ -46,7 +54,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const images = shareImages(
     presentation.thumbnail?.src ??
       (presentation.youtubeId
-        ? `https://img.youtube.com/vi/${presentation.youtubeId}/hqdefault.jpg`
+        ? youtubeThumbnail(presentation.youtubeId)
         : undefined),
     presentation.thumbnail?.alt ?? presentation.title,
     PATH_SITE
@@ -78,17 +86,47 @@ export default async function Page({ params }: Params) {
   const { slug } = await params;
   const presentation = await getSitePresentation(slug);
 
-  if (!presentation) {
-    return (
-      <Container>
-        <Box textAlign='center' pt={6}>
-          <Typography variant='h3' component='h1'>
-            Presentation Not Found
-          </Typography>
-        </Box>
-      </Container>
-    );
-  }
+  if (!presentation) notFound();
 
-  return <Presentation {...presentation} />;
+  const { title, presenter, event, date, description, thumbnail, youtubeId, keywords = [], links = [] } = presentation;
+
+  return (
+    <PostLayout title={title} byline={event ? `${presenter} at ${event}` : presenter} date={formatLongDate(date)}>
+      {youtubeId ? (
+        <Box
+          component='iframe'
+          title={`Recording of ${title}`}
+          src={`https://www.youtube.com/embed/${youtubeId}`}
+          allowFullScreen
+          sx={{ display: 'block', width: '100%', maxWidth: 640, aspectRatio: '16 / 9', border: 0, mx: 'auto', mb: 2 }}
+        />
+      ) : (
+        thumbnail && (
+          <ExportedImage
+            src={thumbnail.src}
+            alt={thumbnail.alt ?? ''}
+            {...FALLBACK_IMAGE_SIZE}
+            sizes={BODY_IMAGE_SIZES}
+            style={{ ...CONTENT_IMAGE_STYLE, display: 'block', width: '100%', maxWidth: 640, margin: '0 auto 1rem' }}
+          />
+        )
+      )}
+      {description && <MarkdownContainer content={description} />}
+      <KeywordChips keywords={keywords} />
+      {links.length > 0 && (
+        <>
+          <Heading level={2}>Associated Links</Heading>
+          <UnorderedList>
+            {links.map((link) => (
+              <li key={link.name}>
+                <Link href={link.value} target='_blank' rel='noopener'>
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </UnorderedList>
+        </>
+      )}
+    </PostLayout>
+  );
 }

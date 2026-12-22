@@ -10,7 +10,6 @@ export default function TextDivider({ id, children }: { id: string; children: st
       id={id}
       sx={{
         my: { xs: 4, md: 5 },
-        scrollMarginTop: 96,
         '&::before, &::after': { borderColor: 'grey.400' },
       }}
     >

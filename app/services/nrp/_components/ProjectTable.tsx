@@ -5,15 +5,16 @@ import {
   Box,
   CircularProgress,
   Link,
+  Pagination,
   Paper,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
-  TablePagination,
   TableRow,
   TableSortLabel,
+  Typography,
 } from '@mui/material';
 import { formatBytes, type ProjectRow } from '../_lib/nrpData';
 
@@ -74,6 +75,9 @@ export default function ProjectTable({ rows, onSelect }: ProjectTableProps) {
     );
   }
 
+  const first = page * ROWS_PER_PAGE;
+  const last = Math.min(first + ROWS_PER_PAGE, sorted.length);
+
   const sortBy = (key: SortKey) => {
     if (key === sortKey) setOrder(order === 'asc' ? 'desc' : 'asc');
     else {
@@ -102,7 +106,7 @@ export default function ProjectTable({ rows, onSelect }: ProjectTableProps) {
                   key={column.key}
                   align={column.numeric ? 'right' : 'left'}
                   sortDirection={sortKey === column.key ? order : false}
-                  sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}
+                  sx={{ whiteSpace: 'nowrap' }}
                 >
                   <TableSortLabel
                     active={sortKey === column.key}
@@ -116,7 +120,7 @@ export default function ProjectTable({ rows, onSelect }: ProjectTableProps) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {sorted.slice(page * ROWS_PER_PAGE, (page + 1) * ROWS_PER_PAGE).map((project) => (
+            {sorted.slice(first, last).map((project) => (
               <TableRow
                 key={project.projectName}
                 hover
@@ -157,14 +161,20 @@ export default function ProjectTable({ rows, onSelect }: ProjectTableProps) {
           </TableBody>
         </Table>
       </TableContainer>
-      <TablePagination
-        component='div'
-        count={sorted.length}
-        page={page}
-        onPageChange={(_, next) => setPage(next)}
-        rowsPerPage={ROWS_PER_PAGE}
-        rowsPerPageOptions={[ROWS_PER_PAGE]}
-      />
+      <Box
+        sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 1, px: 2, py: 1.5 }}
+      >
+        <Typography variant='body2' role='status'>
+          {sorted.length === 0 ? 'No projects' : `Showing ${first + 1}–${last} of ${sorted.length} projects`}
+        </Typography>
+        <Pagination
+          aria-label='Project table pages'
+          count={Math.max(1, Math.ceil(sorted.length / ROWS_PER_PAGE))}
+          page={page + 1}
+          onChange={(_, next) => setPage(next - 1)}
+          siblingCount={0}
+        />
+      </Box>
     </Paper>
   );
 }

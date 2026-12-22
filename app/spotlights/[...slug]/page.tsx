@@ -1,36 +1,17 @@
 import type { Metadata } from 'next';
-import ExportedImage from 'next-image-export-optimizer';
 import {
-  Article,
   articleMetadata,
+  formatLongDate,
   type BackendArticle,
 } from '@chtc/web-components/content';
+import MarkdownContainer from '@/components/MarkdownContainer';
+import PostLayout from '@/components/PostLayout';
 import { getSiteArticle, getSiteArticles } from '@/utils/articles';
+import { offSiteCanonical } from '@/utils/metadata';
 import { PATH_SITE } from '@/site.config';
 
 /** User stories live here; news has its own section at `/news`. */
 const PAGE_TYPES: BackendArticle['type'][] = ['user'];
-
-/** Hosts that are this site; a canonical naming one of them means "this page". */
-const OWN_HOSTS = new Set(['path-cc.io', 'www.path-cc.io']);
-
-/**
- * The article's `canonical_url`, unless it names this site: a canonical
- * pointing at the legacy address of the page itself would name a redirect as
- * the authoritative copy. Syndicated articles keep their off-site canonical;
- * values wrapped in parentheses or padded with whitespace are cleaned up, and
- * anything still unparseable is dropped.
- */
-function offSiteCanonical(raw: string | undefined): string | undefined {
-  const cleaned = raw?.trim().replace(/^\((.*)\)$/, '$1').trim();
-  if (!cleaned) return undefined;
-  try {
-    const url = new URL(cleaned);
-    return OWN_HOSTS.has(url.hostname) ? undefined : url.href;
-  } catch {
-    return undefined;
-  }
-}
 
 export async function generateStaticParams() {
   const articles = await getSiteArticles();
@@ -65,5 +46,9 @@ export default async function Page({
   const slug = (await params).slug;
   const article = await getSiteArticle(slug);
 
-  return <Article article={article} imageComponent={ExportedImage} />;
+  return (
+    <PostLayout title={article.title} byline={article.author} date={formatLongDate(article.date)}>
+      <MarkdownContainer content={article.content} />
+    </PostLayout>
+  );
 }

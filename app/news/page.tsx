@@ -1,6 +1,6 @@
-import { Container, Grid } from '@mui/material';
+import { Grid } from '@mui/material';
 import ArticleListingCard from '@/components/ArticleListingCard';
-import MiniBarHeading from '@/components/MiniBarHeading';
+import ContentPage from '@/components/ContentPage';
 import { getAllNews } from '@/utils/localNews';
 import { listingMetadata } from '@/utils/metadata';
 
@@ -14,20 +14,18 @@ export default async function Page() {
   const articles = await getAllNews();
 
   return (
-    <Container maxWidth='xl' sx={{ py: 5 }}>
-      <MiniBarHeading component='h1' variant='h3' sx={{ mb: 4 }}>
-        News Articles
-      </MiniBarHeading>
+    <ContentPage title='News Articles' maxWidth='xl'>
       <Grid container spacing={2}>
-        {articles.map((article) => (
-          <Grid key={article.slug.join('/')} size={{ xs: 12, sm: 6, lg: 4 }}>
+        {articles.map((article, index) => (
+          <Grid key={article.slug.join('/')} size={index === 0 ? 12 : { xs: 12, sm: 6, lg: 4 }}>
             <ArticleListingCard
               article={article}
+              featured={index === 0}
               hideDate={'hideDate' in article && article.hideDate === true}
             />
           </Grid>
         ))}
       </Grid>
-    </Container>
+    </ContentPage>
   );
 }

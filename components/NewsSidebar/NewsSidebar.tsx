@@ -1,6 +1,7 @@
 import ExportedImage from 'next-image-export-optimizer';
 import { Box, Button, Divider, Link, Typography } from '@mui/material';
 import { articleHref } from '@/utils/articles';
+import { CONTENT_IMAGE_STYLE } from '@/utils/images';
 import { getAllNews } from '@/utils/localNews';
 
 const COUNT = 3;
@@ -26,14 +27,14 @@ export default async function NewsSidebar() {
         return (
           <Box key={href} sx={{ mb: 2 }}>
             {article.image?.path ? (
-              <Link href={href} tabIndex={-1} aria-hidden='true' sx={{ display: 'block', mb: 0.5 }}>
+              <Link href={href} tabIndex={-1} aria-hidden='true' underline='none' sx={{ display: 'block', mb: 0.5 }}>
                 <ExportedImage
                   src={article.image.path}
                   alt={article.image.alt ?? ''}
                   width={IMAGE_WIDTH}
                   height={IMAGE_HEIGHT}
                   sizes='(max-width: 899px) 0px, 300px'
-                  style={{ width: '100%', height: 'auto', borderRadius: 8, objectFit: 'cover' }}
+                  style={{ ...CONTENT_IMAGE_STYLE, width: '100%', objectFit: 'cover' }}
                 />
               </Link>
             ) : null}

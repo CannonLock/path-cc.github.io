@@ -1,135 +1,111 @@
 'use client';
 
-import React, {useState} from "react";
+import React, { useId, useState } from "react";
 import Toolbar from "@mui/material/Toolbar";
-import SiteSearch from '@/components/SiteSearch';
-import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
-import {Close, Menu} from "@mui/icons-material";
+import { Close, Menu } from "@mui/icons-material";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemText from "@mui/material/ListItemText";
-import Divider from "@mui/material/Divider";
 import Collapse from "@mui/material/Collapse";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
-import Link from "@mui/material/Link"
 
 import Title from "@/components/Header/Title";
-import {NavigationItem} from "@/components/Header";
+import { NavigationItem } from "@/components/Header";
 
-const MobileHeader = ({pages} : {pages: NavigationItem[]}) => {
-
-	const [navOpen, setNavOpen] = useState(false)
-
-	const handleDrawerOpen = () => setNavOpen(true);
-	const handleDrawerClose = () => setNavOpen(false);
+/** The header below the `md` breakpoint: the logo and a button that opens the menu over the page. */
+const MobileHeader = ({ pages }: { pages: NavigationItem[] }) => {
+	const [navOpen, setNavOpen] = useState(false);
+	const close = () => setNavOpen(false);
 
 	return (
-		<Toolbar disableGutters sx={{ py: 0.75 }}>
-			<Grid container justifyContent="space-between" alignItems="center" flexGrow={1}>
-				<Grid size={'auto'}>
-					<IconButton
-						size="large"
-						aria-label="open navigation menu"
-						aria-controls="menu-appbar"
-						aria-haspopup="true"
-						onClick={handleDrawerOpen}
-						sx={{ color: 'text.primary' }}
-					>
-						<Menu />
-					</IconButton>
-				</Grid>
-				<Grid size={'auto'}>
-					<Title />
-				</Grid>
-				<Grid size={'auto'}>
-					<SiteSearch variant="dialog" />
-				</Grid>
-			</Grid>
+		<Toolbar disableGutters sx={{ py: 0.75, justifyContent: 'space-between' }}>
+			<Title />
+			<IconButton
+				size="large"
+				aria-label="open navigation menu"
+				aria-haspopup="dialog"
+				aria-expanded={navOpen}
+				onClick={() => setNavOpen(true)}
+				sx={{ color: 'text.primary' }}
+			>
+				<Menu />
+			</IconButton>
 			<Drawer
-				anchor="left"
+				anchor="right"
 				open={navOpen}
-				onClose={handleDrawerClose}
+				onClose={close}
+				slotProps={{ paper: { role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu', sx: { width: '100vw' } } }}
 			>
 				<Box
-					sx={{ width: "100vw" }}
-					role="presentation"
-					onClick={handleDrawerClose}
+					onClick={(event) => {
+						if ((event.target as HTMLElement).closest('a')) close();
+					}}
 				>
-					<List sx={{pt: 0}}>
-						<Box sx={{ bgcolor: 'common.white', borderBottom: 1, borderColor: 'divider' }} mb={2}>
-							<ListItem>
-								<Title />
-								<IconButton onClick={handleDrawerClose} sx={{marginLeft: 'auto', color: 'text.primary'}} aria-label="close navigation menu">
-									<Close />
-								</IconButton>
-							</ListItem>
-						</Box>
-						{pages.map((page) => (
-							<MobileNavigationItem key={page.path + page.label} page={page} />
-						))}
-					</List>
-					<Divider />
-					<List>
-					</List>
+					<Box
+						sx={{
+							display: 'flex',
+							alignItems: 'center',
+							justifyContent: 'space-between',
+							px: 2,
+							py: 1,
+							mb: 2,
+							borderBottom: 1,
+							borderColor: 'divider',
+						}}
+					>
+						<Title />
+						<IconButton onClick={close} sx={{ color: 'text.primary' }} aria-label="close navigation menu">
+							<Close />
+						</IconButton>
+					</Box>
+					<Box component="nav" aria-label="Main menu">
+						<List disablePadding>
+							{pages.map((page) => (
+								<MobileNavigationItem key={page.label} page={page} />
+							))}
+						</List>
+					</Box>
 				</Box>
 			</Drawer>
 		</Toolbar>
-	)
-}
-
-const MobileNavigationItem = ({ page }: { page: NavigationItem }) => {
-  if (page.children && page.children.length > 0) {
-    return <MobileNavigationFolder page={page} />;
-  } else {
-		const raw = page.path ?? '';
-		const isExternal = /^https?:\/\//.test(raw);
-		// Internal paths get a trailing slash (matches `trailingSlash` export);
-		// external URLs are used verbatim.
-		const href = isExternal
-			? raw
-			: `${raw.replace(/\.mdx?$|\/index\.md$/, '').replace(/\/$/, '')}/`;
-    return (
-			<Link href={href} color="inherit" underline={'none'}>
-				<ListItem disablePadding>
-					<ListItemButton>
-						<ListItemText primary={page.label} />
-					</ListItemButton>
-				</ListItem>
-			</Link>
-    );
-  }
+	);
 };
 
+const MobileNavigationItem = ({ page }: { page: NavigationItem }) =>
+	page.children?.length ? (
+		<MobileNavigationFolder page={page} />
+	) : (
+		<ListItem disablePadding>
+			<ListItemButton href={page.path ?? '#'}>
+				<ListItemText primary={page.label} />
+			</ListItemButton>
+		</ListItem>
+	);
+
 const MobileNavigationFolder = ({ page }: { page: NavigationItem }) => {
-  const [open, setOpen] = useState(false);
+	const [open, setOpen] = useState(false);
+	const listId = useId();
 
-  const handleToggle = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setOpen((prev) => !prev);
-  };
-
-  return (
-    <>
-      <ListItem disablePadding>
-        <ListItemButton onClick={handleToggle}>
-          <ListItemText primary={page.label} />
-          {open ? <ExpandLess /> : <ExpandMore />}
-        </ListItemButton>
-      </ListItem>
-      <Collapse in={open} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding sx={{ pl: 2 }}>
-          {page.children?.map((child) => (
-            <MobileNavigationItem key={child.label + (child.path || "")} page={child} />
-          ))}
-        </List>
-      </Collapse>
-    </>
-  );
+	return (
+		<ListItem disablePadding sx={{ display: 'block' }}>
+			<ListItemButton onClick={() => setOpen((prev) => !prev)} aria-expanded={open} aria-controls={listId}>
+				<ListItemText primary={page.label} />
+				{open ? <ExpandLess /> : <ExpandMore />}
+			</ListItemButton>
+			<Collapse in={open} timeout="auto" id={listId}>
+				<List disablePadding sx={{ pl: 2 }}>
+					{page.children?.map((child) => (
+						<MobileNavigationItem key={child.label} page={child} />
+					))}
+				</List>
+			</Collapse>
+		</ListItem>
+	);
 };
 
 export default MobileHeader;

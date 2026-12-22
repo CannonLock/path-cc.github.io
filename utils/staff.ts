@@ -13,14 +13,9 @@ const IMAGE_BASE_URL = 'https://chtc.github.io/staff-list/';
  * Every person in the shared CHTC/staff-list repository, with the overrides for
  * `website` applied and image paths made absolute.
  *
- * This duplicates `getStaff` from `@chtc/web-components/content` for one
- * reason: the package matches staff files with `path.endsWith('.yml')`, and
- * five people in the repository are filed as `.yaml` instead, so the package
- * silently renders an incomplete team page. Jekyll's `site.data` reads both
- * extensions, which is why the legacy site never surfaced the discrepancy.
- *
- * Once the package accepts both extensions (or the repository renames those
- * files), this can go back to re-exporting the package's version.
+ * Reads both `.yml` and `.yaml` files; `getStaff` from
+ * `@chtc/web-components/content` reads only `.yml`, and some people are filed
+ * under the other extension.
  */
 export async function getStaff(website: Website): Promise<Staff[]> {
   const paths = await withRetry('Listing staff files', () => getRepoPaths(ORGANIZATION, REPO, BRANCH));
@@ -58,7 +53,7 @@ async function getStaffMember(path: string, website: Website): Promise<Staff> {
   return {
     ...merged,
     website: absoluteUrl(merged.website),
-    image: new URL(data.image, IMAGE_BASE_URL).toString(),
+    image: merged.image && new URL(merged.image, IMAGE_BASE_URL).toString(),
   };
 }
 

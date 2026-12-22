@@ -8,6 +8,10 @@ image:
 --- 
 Researchers utilizing the OSPool are racking up record-breaking numbers. On June 8, the OSPool, which provides computing resources to researchers across the country, went over 1.1 million core hours –– a daily record number. To put this in perspective, one million core hours is equivalent to using 42 thousand cores in just one day. That is close to half the size of some large supercomputing centers. In short, an increasing number of researchers are utilizing the OSG to carry out an incredible amount of computing.  
 
+<figure>
+  <img src="/images/news/OSPool-Million-Core-Hours-wide.png" alt="Graph showing upward trend of OSG core usage">
+</figure>
+
 The people behind these big numbers deserve some recognition. Researchers responsible for piling up these hours include: 
 
   - The [Event Horizon Telescope (EHT),](https://eventhorizontelescope.org/) an international collaboration capturing the first image of a black hole through the creation of a virtual Earth-sized telescope 

@@ -40,3 +40,8 @@ export async function getSiteEvents(): Promise<BackendEvent[]> {
 
   return onPath;
 }
+
+/** Where an event's page lives. Trailing slash to match `trailingSlash`. */
+export function eventHref(event: Pick<BackendEvent, 'slug'>): string {
+  return `/events/${event.slug.join('/')}/`;
+}

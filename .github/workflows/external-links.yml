@@ -91,6 +91,8 @@ jobs:
             ${{ runner.os }}-next-image-export-optimizer-
       - name: Build with Next.js
         if: ${{ !steps.latest.outputs.run-id }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           pnpm install
           pnpm run build

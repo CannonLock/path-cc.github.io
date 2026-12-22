@@ -46,7 +46,6 @@ Through the NAIRR pilot program, we applied (NAIRR240335) for and received alloc
 | PSC Bridges-2 GPU      | 1,500 GPU hours     |
 | Purdue Anvil GPU       | 1,500 GPU hours     |
 | SDSC Expanse GPU       | 1,500 GPU hours     |
-|                        |                     |
 
 In September of 2025, we requested, and received, an additional 2,000 GPU hours from each of Bridges-2, Anvil, and Expanse to account for the increased need from the second round of experiments. We have filed for multiple time extensions in order to continue to run experiments on allocations.
 
@@ -81,7 +80,7 @@ We built upon a previous summer fellow’s work to create a suite of tools to cr
 The DAG itself is an array of “shish-kebab” subgraphs, with each stack defining the training process of one model variant. Each of these training runs had run-specific information (an unique identifier, random seed, and the desired number of training epochs). Each node within the graph defines a single job, itself describing a single epoch of training.
 
 <figure id="fig:dag" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/images/DAG.png" style="width:80.0%" alt="image" /> <span id="fig:dag" data-label="fig:dag"></span></p>
+<p><img src="/images/nairr/final-report/images/DAG.png" style="width:80.0%" alt="image" /></p>
 <figcaption>A diagram showing the shape of the DAG implemented. The diagram shows 2 training runs, each of 5 epochs, for simplicity.</figcaption>
 </figure>
 
@@ -120,22 +119,22 @@ In total, 5,318.6 GPU hours were utilized Six different GPU models were utilized
 GPU Utilization Breakdown
 
 <figure id="fig:gpu_distribution" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/gpu_distribution_analysis.png" style="width:80.0%" alt="image" /> <span id="fig:gpu_distribution" data-label="fig:gpu_distribution"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/gpu_distribution_analysis.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of epochs by GPU model.</figcaption>
 </figure>
 
 <figure id="fig:resource_time_breakdown" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/resource_computation_time_breakdown.png" style="width:80.0%" alt="image" /> <span id="fig:resource_time_breakdown" data-label="fig:resource_time_breakdown"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/resource_computation_time_breakdown.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of total computation time by targeted resource.</figcaption>
 </figure>
 
 <figure id="fig:resource_epochs_breakdown" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/resource_epochs_breakdown.png" style="width:80.0%" alt="image" /> <span id="fig:resource_epochs_breakdown" data-label="fig:resource_epochs_breakdown"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/resource_epochs_breakdown.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of epochs trained by targeted resource.</figcaption>
 </figure>
 
 <figure id="fig:resource_epochs_breakdown_glidein" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/resource_epochs_breakdown_glidein.png" style="width:80.0%" alt="image" /> <span id="fig:resource_epochs_breakdown_glidein" data-label="fig:resource_epochs_breakdown_glidein"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/ospool_misconfigured/resource_epochs_breakdown_glidein.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of epochs trained by OSPool glidein resource.</figcaption>
 </figure>
 
@@ -178,22 +177,22 @@ In total, 612 epochs were completed across five resources (OSPool, Delta, Expans
 GPU Utilization Breakdown — Experiment 2
 
 <figure id="fig:gpu_distribution_global" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/gpu_distribution_analysis.png" style="width:80.0%" alt="image" /> <span id="fig:gpu_distribution_global" data-label="fig:gpu_distribution_global"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/gpu_distribution_analysis.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of epochs by GPU model.</figcaption>
 </figure>
 
 <figure id="fig:resource_time_breakdown_global" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/resource_computation_time_breakdown.png" style="width:80.0%" alt="image" /> <span id="fig:resource_time_breakdown_global" data-label="fig:resource_time_breakdown_global"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/resource_computation_time_breakdown.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of total computation time by targeted resource.</figcaption>
 </figure>
 
 <figure id="fig:resource_epochs_breakdown_global" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/resource_epochs_breakdown.png" style="width:80.0%" alt="image" /> <span id="fig:resource_epochs_breakdown_global" data-label="fig:resource_epochs_breakdown_global"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/resource_epochs_breakdown.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of epochs trained by targeted resource.</figcaption>
 </figure>
 
 <figure id="fig:resource_epochs_breakdown_glidein_global" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/resource_epochs_breakdown_glidein.png" style="width:80.0%" alt="image" /> <span id="fig:resource_epochs_breakdown_glidein_global" data-label="fig:resource_epochs_breakdown_glidein_global"></span></p>
+<p><img src="/images/nairr/final-report/mldag_reports/global_pretraining/resource_epochs_breakdown_glidein.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Distribution of epochs trained by OSPool glidein resource.</figcaption>
 </figure>
 
@@ -206,12 +205,12 @@ After each training epoch (in both the heterogenous and homogenous resource mode
 To assess whether training outcomes differed systematically by compute environment, we compared evaluation metrics across runs grouped by site of execution: CHTC (homogeneous GPU types) and OSPool/NAIRR (heterogeneous GPU types). For each site group, per-epoch metric values were aggregated across all runs, and the mean and standard deviation were computed at each epoch. A coefficient of variation (CV) was also computed as the standard deviation divided by the mean, providing a relative measure of variability for each training approach. These results are shown in <a href="#fig:test_loss_site_comparison" data-reference-type="ref+label" data-reference="fig:test_loss_site_comparison">12</a> and <a href="#fig:test_pearson_site_comparison" data-reference-type="ref+label" data-reference="fig:test_pearson_site_comparison">13</a> for test loss and Pearson total score, respectively.
 
 <figure id="fig:test_loss_site_comparison" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/plots/test_loss_site_comparison.png" style="width:80.0%" alt="image" /> <span id="fig:test_loss_site_comparison" data-label="fig:test_loss_site_comparison"></span></p>
+<p><img src="/images/nairr/final-report/plots/test_loss_site_comparison.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Comparison of test loss, grouped by CHTC and OSPool/NAIRR training strategies.</figcaption>
 </figure>
 
 <figure id="fig:test_pearson_site_comparison" data-latex-placement="H">
-<p><img src="/images/nairr/final-report/plots/test_pearson_total_score_site_comparison.png" style="width:80.0%" alt="image" /> <span id="fig:test_pearson_site_comparison" data-label="fig:test_pearson_site_comparison"></span></p>
+<p><img src="/images/nairr/final-report/plots/test_pearson_total_score_site_comparison.png" style="width:80.0%" alt="image" /></p>
 <figcaption>Comparison of Pearson total score, grouped by CHTC and OSPool/NAIRR training strategies.</figcaption>
 </figure>
 
@@ -280,7 +279,7 @@ As part of an additional set of local protein model trainings intended to show a
 
 - Complete the local protein model training work into a full demonstration of a simulation → pre-training → finetuning chain, building on the provenance tracking improvements described above.
 
-- Adopt subdag- or region-scoped DAGMan VARS and a hyperparameter sweep syntax, as described in <a href="#dag-pattern-repetition" data-reference-type="ref+label" data-reference="dag-pattern-repetition">6.2</a>, to reduce the verbosity of ensemble and hyperparameter-sweep DAG definitions.
+- Adopt subdag- or region-scoped DAGMan VARS and a hyperparameter sweep syntax, as described in <a href="#dag-generation-and-pattern-repetition" data-reference-type="ref+label" data-reference="dag-pattern-repetition">6.2</a>, to reduce the verbosity of ensemble and hyperparameter-sweep DAG definitions.
 
 - Continue rollout of the new Annex version (<a href="#htcondor-annex" data-reference-type="ref+label" data-reference="htcondor-annex">3.4</a>) to resolve the logging, error-propagation, and static-site-configuration issues identified in this project.
 

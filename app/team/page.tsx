@@ -1,10 +1,11 @@
 import { Box, Grid, Typography } from '@mui/material';
 import ContentPage from '@/components/ContentPage';
 import MiniBarHeading from '@/components/MiniBarHeading';
+import PersonCard from '@/components/PersonCard';
 import { listingMetadata } from '@/utils/metadata';
 import { recordStaffImages } from '@/utils/remoteImages';
 import { byName, byWeight, getTeam, type TeamMember } from './_lib/team';
-import { LeaderCard, TeamCard } from './_components/TeamCard';
+import TeamCard from './_components/TeamCard';
 
 export const metadata = listingMetadata(
   'Meet The Team',
@@ -56,7 +57,14 @@ export default async function Page() {
       <Grid container spacing={2} sx={{ mb: 5 }}>
         {leaders.map((member) => (
           <Grid key={member.name} size={{ xs: 12, lg: 6 }}>
-            <LeaderCard member={member} />
+            <PersonCard
+              name={member.name}
+              website={member.website}
+              image={member.image}
+              title={member.title}
+              institution={member.institution}
+              portraitSide='left'
+            />
           </Grid>
         ))}
       </Grid>

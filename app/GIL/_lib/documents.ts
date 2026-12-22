@@ -52,13 +52,3 @@ export function getGilDocuments(): GilDocument[] {
 export function getGilDocument(slug: string): GilDocument | undefined {
   return getGilDocuments().find((document) => document.slug === slug);
 }
-
-/** `September 27, 2021`, from an ISO date. */
-export function formatGilDate(isoDate: string): string {
-  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
-}

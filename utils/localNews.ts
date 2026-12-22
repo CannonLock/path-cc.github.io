@@ -3,15 +3,11 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import type { BackendArticle } from '@chtc/web-components/content';
 import { getSiteArticles } from '@/utils/articles';
+import { FALLBACK_CARD_IMAGE, withLeadingSlash } from '@/utils/images';
+import { firstParagraph } from '@/utils/markdown';
 import { recordRemoteImages } from '@/utils/remoteImages';
 
 const NEWS_DIR = path.join(process.cwd(), 'content', 'news');
-
-/** Card art for posts that carry none of their own. */
-const FALLBACK_IMAGE = {
-  path: '/images/news/path-share.png',
-  alt: 'Partnership to Advance Throughput Computing',
-};
 
 /** A news post kept in this repository rather than in the shared Articles repository. */
 export interface LocalNewsPost extends BackendArticle {
@@ -41,24 +37,16 @@ function toDate(value: unknown, fileName: string): Date {
   return new Date(0);
 }
 
-/** First prose paragraph of a post, for cards that name no excerpt. */
-function firstParagraph(content: string): string | undefined {
-  return content
-    .split(/\n\s*\n/)
-    .map((block) => block.trim())
-    .find((block) => block !== '' && !block.startsWith('<') && !block.startsWith('-'));
-}
-
 function readPost(fileName: string): LocalNewsPost {
   const slug = fileName.replace(/\.md$/, '');
   const { data, content } = matter(fs.readFileSync(path.join(NEWS_DIR, fileName), 'utf8'));
   const imagePath: string | undefined = data.image?.path ?? data.image_src;
   const image = imagePath
     ? {
-        path: imagePath.startsWith('http') || imagePath.startsWith('/') ? imagePath : `/${imagePath}`,
+        path: withLeadingSlash(imagePath),
         alt: data.image?.alt ?? data.image_alt ?? '',
       }
-    : FALLBACK_IMAGE;
+    : FALLBACK_CARD_IMAGE;
 
   return {
     slug: [slug],

@@ -9,21 +9,24 @@ import MemoryIcon from '@mui/icons-material/Memory';
 import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
 import { splitEvents } from '@chtc/web-components/content';
 
+import ButtonRow from '@/components/ButtonRow';
+import FeatureCard from '@/components/FeatureCard';
 import { getSiteArticles } from '@/utils/articles';
 import { getSiteEvents } from '@/utils/events';
 import { listingMetadata } from '@/utils/metadata';
 import { recordRemoteImages } from '@/utils/remoteImages';
+import { CONTENT_IMAGE_STYLE } from '@/utils/images';
+import { youtubeThumbnail } from '@/utils/youtube';
 import { siteConfig } from '@/site.config';
-import AiCard from './_components/AiCard';
 import NewsAndEvents from './_components/NewsAndEvents';
 import TextDivider from './_components/TextDivider';
 import { SERVICES } from './services/_data/services';
 import {
   HOME_SERVICE_ORDER,
+  HOVER_LIFT,
   MAPS,
   PARTNER_ROWS,
   VIDEO_IDS,
-  youtubeThumbnail,
   type Partner,
 } from './_components/homeContent';
 
@@ -39,15 +42,6 @@ export const metadata: Metadata = {
 
 /** Body copy in the audience sections, a step up from the default. */
 const LEAD_TEXT = { fontSize: { xs: '1.1rem', md: '1.25rem' }, lineHeight: 1.6 } as const;
-
-const HOVER_LIFT = {
-  borderRadius: '6px',
-  transition: 'box-shadow .15s ease-in-out',
-  '&:hover, &:focus-visible': { boxShadow: '0 0.5rem 1rem rgba(0, 0, 0, 0.15)' },
-} as const;
-
-/** Anchored sections clear the sticky header when jumped to. */
-const ANCHOR_OFFSET = { scrollMarginTop: 96 } as const;
 
 /** A title underlined in brand red, for the two audience sections. */
 function SectionTitle({ id, children, end = false }: { id: string; children: ReactNode; end?: boolean }) {
@@ -72,22 +66,9 @@ function SectionTitle({ id, children, end = false }: { id: string; children: Rea
 
 function SubTitle({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <Typography id={id} variant='h5' component='h3' sx={{ fontWeight: 400, mt: 2, mb: 1, ...ANCHOR_OFFSET }}>
+    <Typography id={id} variant='h5' component='h3' sx={{ fontWeight: 400, mt: 2, mb: 1 }}>
       {children}
     </Typography>
-  );
-}
-
-/** Outlined call-to-action buttons in a wrapping row. */
-function Actions({ children, end = false }: { children: ReactNode; end?: boolean }) {
-  return (
-    <Stack
-      direction='row'
-      spacing={1}
-      sx={{ flexWrap: 'wrap', mb: 2, justifyContent: { lg: end ? 'flex-end' : 'flex-start' } }}
-    >
-      {children}
-    </Stack>
   );
 }
 
@@ -122,7 +103,7 @@ function ResourceLink({
 
 function PartnerLogo({ partner }: { partner: Partner }) {
   const logo = (
-    <Link href={partner.href} sx={{ display: 'block', p: 2, ...HOVER_LIFT }}>
+    <Link href={partner.href} underline='none' sx={{ display: 'block', p: 2, ...HOVER_LIFT }}>
       <ExportedImage
         src={partner.image}
         alt={`${partner.name} logo`}
@@ -242,7 +223,7 @@ export default async function Home() {
         <Container maxWidth='lg' sx={{ position: 'relative' }}>
           <Grid container spacing={{ xs: 2, lg: 3 }} justifyContent='center'>
             <Grid size={{ xs: 12, md: 6 }}>
-              <AiCard
+              <FeatureCard
                 eyebrow='NSF 26-513'
                 icon={<ArticleOutlinedIcon />}
                 title='PATh Support for AI Infrastructure Hubs'
@@ -251,10 +232,10 @@ export default async function Home() {
               >
                 Preparing a State or Regional AI Infrastructure Hub proposal? The PATh team is ready to help with
                 proposal guidance and letters of support.
-              </AiCard>
+              </FeatureCard>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <AiCard
+              <FeatureCard
                 eyebrow='NAIRR Pilot'
                 icon={<MemoryIcon />}
                 title='PATh: NAIRR Service Provider for AI Workloads'
@@ -263,7 +244,7 @@ export default async function Home() {
               >
                 PATh provides allocatable services supporting the entire life cycle of AI workloads &mdash; from
                 training data generation through inference.
-              </AiCard>
+              </FeatureCard>
             </Grid>
           </Grid>
         </Container>
@@ -277,7 +258,7 @@ export default async function Home() {
           aria-labelledby='for-researchers'
           container
           spacing={4}
-          sx={{ mb: 6, ...ANCHOR_OFFSET }}
+          sx={{ mb: 6 }}
         >
           <Grid size={{ md: 4 }} sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}>
             <ExportedImage
@@ -297,11 +278,11 @@ export default async function Home() {
               available for researchers by the NSF through request. The dedicated capacity allows researchers to run
               HTC workloads on purpose built hardware from the convenience of a dedicated Access Point.
             </Typography>
-            <Actions>
+            <ButtonRow>
               <Button variant='outlined' href='https://portal.path-cc.io/application'>
                 Contact Us to Get Started
               </Button>
-            </Actions>
+            </ButtonRow>
 
             <SubTitle id='ospool'>OSPool</SubTitle>
             <Typography sx={{ ...LEAD_TEXT, mb: 2 }}>
@@ -312,7 +293,7 @@ export default async function Home() {
             <Typography sx={{ ...LEAD_TEXT, mb: 2 }}>
               Sign up today for your <b>No proposal, No allocation, No cost</b> OSPool Account!
             </Typography>
-            <Actions>
+            <ButtonRow>
               <Button variant='outlined' href='https://portal.osg-htc.org/application'>
                 Request an OSPool Account
               </Button>
@@ -322,7 +303,7 @@ export default async function Home() {
               >
                 OSPool for Educators
               </Button>
-            </Actions>
+            </ButtonRow>
 
             <SubTitle id='osdf'>OSDF</SubTitle>
             <Typography sx={{ ...LEAD_TEXT, mb: 2 }}>
@@ -331,7 +312,7 @@ export default async function Home() {
               via the OSDF. Existing repositories can be connected to the OSDF or researchers can request storage
               space funded through the NSF&apos;s CC* program.
             </Typography>
-            <Actions>
+            <ButtonRow>
               <Button variant='outlined' href='https://osg-htc.org/services/osdf.html'>
                 Learn More
               </Button>
@@ -341,7 +322,7 @@ export default async function Home() {
               >
                 Get Started
               </Button>
-            </Actions>
+            </ButtonRow>
           </Grid>
         </Grid>
 
@@ -352,7 +333,6 @@ export default async function Home() {
           aria-labelledby='for-organizations'
           container
           spacing={4}
-          sx={ANCHOR_OFFSET}
         >
           <Grid size={{ xs: 12, lg: 8 }}>
             <SectionTitle id='for-organizations' end>
@@ -362,21 +342,21 @@ export default async function Home() {
               Build local HTC capacity with the <Link href='https://htcondor.org'>HTCondor Software Suite</Link>.
               Share computing capacity, data, and software between collaborators and even across continents.
             </Typography>
-            <Actions end>
+            <ButtonRow justifyContent={{ lg: 'flex-end' }}>
               <Button variant='outlined' href='https://htcondor.org/about'>
                 View HTCSS&apos;s Impact
               </Button>
-            </Actions>
+            </ButtonRow>
             <Typography sx={{ ...LEAD_TEXT, mb: 2, textAlign: { lg: 'right' } }}>
               Share campus computing and data resources into the{' '}
-              <Link href='https://osg-htc.org/campus-cyberinfrastructure.html'>US national cyberinfrastructure</Link>{' '}
+              <Link href='https://osg-htc.org/campus-cyberinfrastructure/'>US national cyberinfrastructure</Link>{' '}
               via OSG. Contact our support staff to collaborate on the right options for your desired outcomes.
             </Typography>
-            <Actions end>
+            <ButtonRow justifyContent={{ lg: 'flex-end' }}>
               <Button variant='outlined' href='mailto:support@osg-htc.org'>
                 Contact Support Staff
               </Button>
-            </Actions>
+            </ButtonRow>
           </Grid>
           <Grid size={{ lg: 4 }} sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center' }}>
             <ExportedImage
@@ -412,30 +392,29 @@ export default async function Home() {
               Facilitation Services speed dHTC adoption using CHTC’s research computing principles.
             </ResourceLink>
             <ResourceLink
-              href='https://agenda.hep.wisc.edu/event/2297/'
+              href='https://agenda.hep.wisc.edu/event/2432/'
               icon={<DateRangeIcon />}
-              title='View HTC25 Material'
+              title='View HTC26 Material'
             >
-              Check out our most recent community conference, HTC25.
+              Check out our most recent community conference, HTC26.
             </ResourceLink>
           </Grid>
           <Grid size={{ xs: 12, lg: 4 }}>
             <Grid container spacing={1.5} sx={{ mt: 1 }}>
               {VIDEO_IDS.map((id) => (
                 <Grid key={id} size={{ xs: 6, md: 3, lg: 6 }}>
-                  <Link href={`https://www.youtube.com/watch?v=${id}`} sx={{ display: 'block', ...HOVER_LIFT }}>
+                  <Link href={`https://www.youtube.com/watch?v=${id}`} underline='none' sx={{ display: 'block', ...HOVER_LIFT }}>
                     <ExportedImage
                       src={youtubeThumbnail(id)}
                       alt='Video thumbnail'
-                      width={640}
-                      height={480}
+                      width={480}
+                      height={360}
                       sizes='(max-width: 900px) 50vw, (max-width: 1200px) 25vw, 192px'
                       style={{
+                        ...CONTENT_IMAGE_STYLE,
                         width: '100%',
-                        height: 'auto',
-                        aspectRatio: '3 / 2',
+                        aspectRatio: '16 / 9',
                         objectFit: 'cover',
-                        borderRadius: 8,
                         display: 'block',
                       }}
                     />
@@ -490,7 +469,7 @@ export default async function Home() {
           {HOME_SERVICES.map((service) => (
             <Grid key={service.href} size={{ xs: 12, md: 6, lg: 4 }}>
               <Typography variant='h5' component='h3' sx={{ fontWeight: 500, mb: 1 }}>
-                <Link href={service.href}>{service.title}</Link>
+                <Link href={service.href} underline='hover'>{service.title}</Link>
               </Typography>
               <Typography>{service.excerpt}</Typography>
             </Grid>

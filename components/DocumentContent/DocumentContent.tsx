@@ -1,12 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ComponentProps, CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import ExportedImage from 'next-image-export-optimizer';
 import { imageSize } from 'image-size';
 import { Box } from '@mui/material';
 import Markdown, { type Components } from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import remarkGfm from 'remark-gfm';
+import { proseElements, rehypeBodyHeadings } from '@/components/Prose';
+import { BODY_IMAGE_SIZES, CONTENT_IMAGE_STYLE, FALLBACK_IMAGE_SIZE, toPixels } from '@/utils/images';
 import {
   preprocessSource,
   remarkKramdownAttributes,
@@ -25,10 +27,6 @@ export interface DocumentContentProps {
   format: 'markdown' | 'html';
 }
 
-const FALLBACK_WIDTH = 1200;
-const FALLBACK_HEIGHT = 800;
-const IMAGE_SIZES = '(max-width: 900px) 100vw, 852px';
-
 /** Intrinsic size of an image under `public/`, so the optimizer gets a true aspect ratio. */
 function publicImageSize(src: string): { width: number; height: number } | undefined {
   try {
@@ -40,40 +38,13 @@ function publicImageSize(src: string): { width: number; height: number } | undef
   }
 }
 
-const toPixels = (value: unknown): number | undefined => {
-  const parsed = typeof value === 'number' ? value : Number.parseInt(String(value ?? ''), 10);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
-};
-
-type HeadingProps = ComponentProps<'h2'> & { node?: unknown };
-
-/** Body headings start at `h2`: the page title is the document's only `h1`. */
-const heading =
-  (Tag: 'h2' | 'h3' | 'h4' | 'h5' | 'h6') =>
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  function Heading({ node, ...props }: HeadingProps) {
-    return <Tag {...props} />;
-  };
-
 const components: Components = {
-  h1: heading('h2'),
-  h2: heading('h2'),
-  h3: heading('h3'),
-  h4: heading('h4'),
-  h5: heading('h5'),
-  h6: heading('h6'),
-  table: ({ children, className, id }) => (
-    <Box sx={{ overflowX: 'auto', mb: 3 }}>
-      <table className={className} id={id}>
-        {children}
-      </table>
-    </Box>
-  ),
+  ...proseElements,
   img: ({ src, alt, width, height, className, style, id }) => {
     if (typeof src !== 'string' || src === '') return null;
     const intrinsic = src.startsWith('/') ? publicImageSize(src) : undefined;
     const percentWidth = typeof width === 'string' && width.endsWith('%') ? width : undefined;
-    const imageStyle = { ...(style as CSSProperties), ...(percentWidth ? { width: percentWidth } : {}) };
+    const imageStyle = { ...CONTENT_IMAGE_STYLE, ...(style as CSSProperties), ...(percentWidth ? { width: percentWidth } : {}) };
     if (!intrinsic && /^(https?:)?\/\//.test(src)) {
       // eslint-disable-next-line @next/next/no-img-element
       return <img src={src} alt={alt ?? ''} id={id} className={className} style={imageStyle} />;
@@ -83,9 +54,9 @@ const components: Components = {
         src={src}
         alt={alt ?? ''}
         id={id}
-        width={percentWidth ? (intrinsic?.width ?? FALLBACK_WIDTH) : (toPixels(width) ?? intrinsic?.width ?? FALLBACK_WIDTH)}
-        height={percentWidth ? (intrinsic?.height ?? FALLBACK_HEIGHT) : (toPixels(height) ?? intrinsic?.height ?? FALLBACK_HEIGHT)}
-        sizes={IMAGE_SIZES}
+        width={percentWidth ? (intrinsic?.width ?? FALLBACK_IMAGE_SIZE.width) : (toPixels(width) ?? intrinsic?.width ?? FALLBACK_IMAGE_SIZE.width)}
+        height={percentWidth ? (intrinsic?.height ?? FALLBACK_IMAGE_SIZE.height) : (toPixels(height) ?? intrinsic?.height ?? FALLBACK_IMAGE_SIZE.height)}
+        sizes={BODY_IMAGE_SIZES}
         className={className}
         style={imageStyle}
       />
@@ -93,43 +64,17 @@ const components: Components = {
   },
 };
 
-/** The Bootstrap utility classes the documents use, and the document typography. */
+/** Layout for figures and footnotes, and the Bootstrap utility classes the documents use. */
 const documentSx = {
   color: 'text.primary',
-  fontSize: '1.0625rem',
   lineHeight: 1.7,
   // Long words wrap only when they would overflow the line, so table columns
   // keep whole words; links and code inside cells may still wrap anywhere.
   overflowWrap: 'break-word',
-  '& h2, & h3, & h4, & h5, & h6': { fontWeight: 600, lineHeight: 1.25, mt: 4, mb: 1.5, scrollMarginTop: '5rem' },
-  '& h2': { fontSize: '1.75rem' },
-  '& h3': { fontSize: '1.4rem' },
-  '& h4': { fontSize: '1.2rem' },
-  '& h5, & h6': { fontSize: '1.05rem' },
-  '& p, & ul, & ol, & pre, & figure, & blockquote': { mt: 0, mb: 2 },
-  '& ul, & ol': { pl: 4 },
-  '& li > p': { mb: 1 },
-  '& a': { color: 'primary.main', fontWeight: 600, textUnderlineOffset: '0.15em' },
-  '& a:hover': { color: 'primary.dark' },
-  '& img': { maxWidth: '100%', height: 'auto' },
-  '& figure': { mx: 0, py: 3 },
-  '& figcaption, & .figure-caption': { fontSize: '0.875rem', color: 'text.secondary', mt: 1 },
-  '& blockquote': { borderLeft: '4px solid', borderColor: 'divider', pl: 2, color: 'text.secondary' },
-  '& hr': { my: 3, border: 0, borderTop: '1px solid', borderColor: 'divider' },
-  '& pre': {
-    bgcolor: '#f3f3f3',
-    borderRadius: '5px',
-    p: '0.75rem 1rem',
-    overflowX: 'auto',
-    fontSize: '0.875rem',
-    lineHeight: 1.5,
-  },
-  '& code': { fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize: '0.9em' },
-  '& pre code': { fontSize: 'inherit' },
-  '& table': { borderCollapse: 'collapse', width: '100%', fontSize: '0.95rem', lineHeight: 1.5 },
-  '& th, & td': { p: '0.5rem', textAlign: 'left', verticalAlign: 'top', borderBottom: '1px solid', borderColor: 'divider' },
-  '& th': { fontWeight: 600 },
   '& th a, & td a, & th code, & td code': { overflowWrap: 'anywhere' },
+  '& li > p': { mb: 1 },
+  '& figure': { mx: 0, mt: 0, mb: 2, py: 3 },
+  '& figcaption, & .figure-caption': { fontSize: '0.875rem', color: 'text.secondary', mt: 1 },
   '& .table-striped tbody tr:nth-of-type(odd) > *': { bgcolor: 'rgba(0, 0, 0, 0.04)' },
   '& .table-border, & .table-border th, & .table-border td': { border: '1px solid', borderColor: 'divider' },
   '& .table-light, & .table-light > * > *': { bgcolor: '#f8f9fa' },
@@ -152,9 +97,9 @@ const documentSx = {
   '& .text-primary': { color: 'primary.main' },
   '& .fst-italic, & .fst-italics': { fontStyle: 'italic' },
   '& .text-decoration-underline': { textDecoration: 'underline' },
-  '& .bg-light': { bgcolor: '#f8f9fa' },
-  '& .rounded': { borderRadius: '0.375rem' },
-  '& .border': { border: '1px solid', borderColor: 'divider' },
+  '& .bg-light:not(pre)': { bgcolor: '#f8f9fa' },
+  '& .rounded:not(pre)': { borderRadius: '0.375rem' },
+  '& .border:not(pre)': { border: '1px solid', borderColor: 'divider' },
   '& .fs-6': { fontSize: '1rem' },
   '& .d-flex': { display: 'flex' },
   '& .d-none': { display: 'none' },
@@ -164,7 +109,7 @@ const documentSx = {
   '& .mb-0': { mb: 0 },
   '& .mb-4': { mb: 3 },
   '& .mt-4': { mt: 3 },
-  '& .p-2': { p: 1 },
+  '& .p-2:not(pre)': { p: 1 },
   '& .p-3': { p: 2 },
   '& .px-5': { px: 6 },
   '& .px-0': { px: 0 },
@@ -196,7 +141,7 @@ export default function DocumentContent({ source, format }: DocumentContentProps
     <Box sx={documentSx}>
       <Markdown
         remarkPlugins={remarkPlugins}
-        rehypePlugins={[rehypeRaw]}
+        rehypePlugins={[rehypeRaw, rehypeBodyHeadings]}
         components={components}
       >
         {format === 'html' ? '' : prepared}

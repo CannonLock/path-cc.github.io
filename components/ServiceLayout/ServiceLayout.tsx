@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Box, Button, Container, Stack, Typography } from '@mui/material';
-import MiniBarHeading from '@/components/MiniBarHeading';
+import { Box, Button, Stack, Typography } from '@mui/material';
+import Panel from '@/components/Panel';
+import SidebarLayout from '@/components/SidebarLayout';
 
 type SidebarGroup = {
   audience: string;
@@ -31,53 +32,39 @@ type ServiceLayoutProps = {
 };
 
 /**
- * A service page: the title and body in a reading column, with calls to
- * action for researchers, organizations and everyone beside it on wide
- * screens. Renders the page's `<main>` landmark and its `h1`.
+ * A service page, with calls to action for researchers, organizations and
+ * everyone beside the body.
  */
 export default function ServiceLayout({ title, children }: ServiceLayoutProps) {
   return (
-    <Container component='main' maxWidth='xl' sx={{ flexGrow: 1, py: { xs: 5, md: 8 } }}>
-      <MiniBarHeading component='h1' variant='h3' sx={{ mb: 4, maxWidth: 1000 }}>
-        {title}
-      </MiniBarHeading>
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 2.75fr) minmax(0, 1fr)' },
-          columnGap: 8,
-          alignItems: 'start',
-        }}
-      >
-        <Box sx={{ minWidth: 0, maxWidth: 900, fontSize: '1.125rem', '& p, & li': { fontSize: 'inherit' } }}>
-          {children}
-        </Box>
-        <Box
-          component='aside'
-          aria-label='Get started'
-          sx={{ display: { xs: 'none', lg: 'block' }, bgcolor: 'grey.100', borderRadius: 2, p: 3 }}
-        >
-          <Stack spacing={4}>
-            {SIDEBAR.map((group) => (
-              <Box key={group.audience} sx={{ textAlign: 'center' }}>
-                <Typography component='h2' variant='h6' sx={{ fontWeight: 700, mb: 2 }}>
-                  {group.audience}
+    <SidebarLayout title={title} sidebar={<GetStarted />}>
+      {children}
+    </SidebarLayout>
+  );
+}
+
+function GetStarted() {
+  return (
+    <Panel component='aside' aria-label='Get started'>
+      <Stack spacing={4}>
+        {SIDEBAR.map((group) => (
+          <Box key={group.audience} sx={{ textAlign: 'center' }}>
+            <Typography component='h2' variant='h6' sx={{ mb: 2 }}>
+              {group.audience}
+            </Typography>
+            <Stack spacing={2} alignItems='center'>
+              {group.actions.map((action) => (
+                <Typography key={action.label}>
+                  {action.lead}{' '}
+                  <Button variant='outlined' size='small' href={action.href} sx={{ mt: 0.5 }}>
+                    {action.label}
+                  </Button>
                 </Typography>
-                <Stack spacing={2} alignItems='center'>
-                  {group.actions.map((action) => (
-                    <Typography key={action.label} component='p' sx={{ fontSize: '1.05rem', fontWeight: 500 }}>
-                      {action.lead}{' '}
-                      <Button variant='outlined' size='small' href={action.href} sx={{ ml: 0.5, verticalAlign: 'baseline' }}>
-                        {action.label}
-                      </Button>
-                    </Typography>
-                  ))}
-                </Stack>
-              </Box>
-            ))}
-          </Stack>
-        </Box>
-      </Box>
-    </Container>
+              ))}
+            </Stack>
+          </Box>
+        ))}
+      </Stack>
+    </Panel>
   );
 }
