@@ -30,6 +30,9 @@ const nextConfig = {
 		// 10 days: CI should not re-download the staff headshots every run.
 		nextImageExportOptimizer_remoteImageCacheTTL: "864000",
 	},
+	experimental: {
+		agentUpgrade: 'security',
+	},
 };
 
 const withBundleAnalyzer = bundleAnalyzer({

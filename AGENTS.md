@@ -11,3 +11,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Code standards
 
 Before writing or changing code, read `.ai/instructions.md`. It holds this repository's standards for Next.js, React components, MUI and the `sx` prop, naming and accessibility, and applies to every `.ts`, `.tsx`, `.js`, `.jsx` and `.css` file. Where it and the Next.js docs above disagree on an API, the docs for the installed version win.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
