@@ -139,7 +139,7 @@ jobs:
 
   # Production: GitHub Pages, served at path-cc.io.
   deploy-pages:
-    if: github.repository_owner == 'path-cc' && github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    if: github.repository_owner == 'path-cc' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
