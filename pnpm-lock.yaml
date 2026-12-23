@@ -15,8 +15,8 @@ importers:
   .:
     dependencies:
       '@chtc/web-components':
-        specifier: ^2.0.14
-        version: 2.0.14(b28068c97e997e6cf29d7a4d0fa792a3)
+        specifier: ^2.0.16
+        version: 2.0.16(b28068c97e997e6cf29d7a4d0fa792a3)
       '@emotion/cache':
         specifier: ^11.14.0
         version: 11.14.0
@@ -212,8 +212,8 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@chtc/web-components@2.0.14':
-    resolution: {integrity: sha512-4sPwXJHDfxeV0u01E1SUG32zmzSODGHR+8eaKB/4lzEnmTUVMVwoqP+IwEHjqegLkWpHp1nq4MvNbG3qQFppKQ==}
+  '@chtc/web-components@2.0.16':
+    resolution: {integrity: sha512-ZPsrgJsffZu7jLLM86cbAgreESH0RQ8St3SJPkrZtsSVnzjzOre2P0jzfJEkm3IUVV380L0q5xaB0PHnjh3W9w==}
     peerDependencies:
       '@emotion/react': ^11.0.0
       '@emotion/styled': ^11.0.0
@@ -5739,7 +5739,7 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@chtc/web-components@2.0.14(b28068c97e997e6cf29d7a4d0fa792a3)':
+  '@chtc/web-components@2.0.16(b28068c97e997e6cf29d7a4d0fa792a3)':
     dependencies:
       '@11ty/gray-matter': 3.0.0
       '@emotion/react': 11.14.0(@types/react@19.3.0)(react@19.1.0)

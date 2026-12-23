@@ -7,7 +7,7 @@ const Title = () => (
 		component={NextLink}
 		href="/"
 		aria-label="PATh home"
-		sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: { lg: 3, xs: 1 }, py: 1 }}
+		sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: { lg: 3, xs: 1 }, py: 1, minHeight: 72, flexShrink: 0 }}
 	>
 		<Icon />
 	</Box>
