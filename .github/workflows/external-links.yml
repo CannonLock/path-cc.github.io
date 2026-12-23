@@ -29,13 +29,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      # The deploy workflow builds master several times a day and its artifact
+      # The deploy workflow builds main several times a day and its artifact
       # lasts a day, so there is normally one to reuse. Only when there is not
       # does this build the site itself.
       - name: Find latest build
         id: latest
         run: |
-          for run in $(gh run list --workflow nextjs.yml --branch master --status success \
+          for run in $(gh run list --workflow nextjs.yml --branch main --status success \
               --limit 5 --json databaseId -q '.[].databaseId'); do
             if gh api "repos/${{ github.repository }}/actions/runs/$run/artifacts" \
                 -q '.artifacts[] | select(.name == "github-pages" and (.expired | not)) | .id' | grep -q .; then

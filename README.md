@@ -122,4 +122,4 @@ To have your changes merged into the main website you must create a pull request
 The `Deploy Next.js site to Pages` workflow (`.github/workflows/nextjs.yml`) builds the site:
 
 - on every pull request: it checks the site's internal links and publishes a preview to the CHTC website-preview server;
-- on every push to `master`, three times a day (to pick up new content) and on manual runs: it deploys `out/` to GitHub Pages, served at https://path-cc.io/ (`public/CNAME`).
+- on every push to `main`, three times a day (to pick up new content) and on manual runs: it deploys `out/` to GitHub Pages, served at https://path-cc.io/ (`public/CNAME`).
