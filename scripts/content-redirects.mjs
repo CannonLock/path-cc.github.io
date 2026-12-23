@@ -8,6 +8,7 @@
 // library's ESM `content` entry with its named exports intact.
 import { getArticles, getEvents, getPresentations } from '@chtc/web-components/content';
 import { articleHref } from '../utils/articles';
+import { offSiteCanonical } from '../utils/metadata';
 import { withRetry } from '../utils/retry';
 
 /** @typedef {{ source: string, destination: string, text?: string }} Redirect */
@@ -42,7 +43,8 @@ const sibling = (item) => SIBLINGS.find(({ key }) => publishedOn(item, key));
  * repository, PATh's or not, at `/news/<file name>/` (`permalink: pretty`),
  * where the file name is `<y>-<m>-<d>-<name>`. PATh's articles go to their
  * page here (see `articleHref`); the rest go to the sibling site that
- * publishes them, or to the news listing.
+ * publishes them, or else to the original their `canonical_url` names, or to
+ * the news listing.
  * @returns {Promise<Redirect[]>}
  */
 export async function articleRedirects() {
@@ -55,7 +57,9 @@ export async function articleRedirects() {
     } else {
       const other = sibling(article);
       const section = article.type === 'news' ? 'news' : 'spotlights';
-      destination = other ? `${other.origin}/${section}/${article.slug.join('/')}/` : '/news/';
+      destination = other
+        ? `${other.origin}/${section}/${article.slug.join('/')}/`
+        : (offSiteCanonical(article.canonical_url) ?? '/news/');
     }
     if (destination === source) return [];
     return [{ source, destination, text: article.title }];
