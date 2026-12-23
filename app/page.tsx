@@ -143,10 +143,18 @@ export default async function Home() {
       <Box
         component='section'
         aria-labelledby='home-title'
-        sx={{ position: 'relative', overflow: 'hidden', bgcolor: { xs: 'grey.100', lg: 'transparent' } }}
+        sx={{
+          position: 'relative',
+          overflow: 'hidden',
+          bgcolor: { xs: 'grey.100', lg: 'transparent' },
+          display: 'flex',
+          alignItems: 'center',
+          // The height of the swoop, so all of it shows.
+          minHeight: { lg: 434 },
+        }}
       >
         <Box aria-hidden='true' sx={{ display: { xs: 'none', lg: 'block' }, position: 'absolute', inset: 0 }}>
-          {/* Drawn at its own size and centred, so wide screens crop the swoop instead of scaling it. */}
+          {/* Drawn at its own size and centred, so narrower screens crop the swoop's ends instead of scaling it. */}
           <ExportedImage
             src='/images/PATH_swoop.png'
             alt=''
