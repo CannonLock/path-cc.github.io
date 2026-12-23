@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "analyze": "ANALYZE=true next build",
     "compare:migration": "tsx scripts/compare-migration.mjs",
-    "check:live-migration": "node scripts/check-live-migration.mjs"
+    "check:live-migration": "node scripts/check-live-migration.mjs",
+    "unlighthouse:live": "unlighthouse --config-file unlighthouse.config.ts",
+    "unlighthouse:local": "UNLIGHTHOUSE_SITE=http://localhost:4173 unlighthouse --config-file unlighthouse.config.ts"
   },
   "dependencies": {
     "@chtc/web-components": "^2.0.14",
@@ -54,6 +56,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "15.4.6",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "unlighthouse": "^0.19.2"
   }
 }

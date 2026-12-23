@@ -9,7 +9,7 @@ import FacilitatorList from './_components/FacilitatorList';
 
 const service = SERVICES.find((s) => s.href === '/services/facilitation/')!;
 
-export const metadata: Metadata = listingMetadata(service.title, service.excerpt, service.href);
+export const metadata: Metadata = listingMetadata(service.title, service.metaDescription, service.href);
 
 const TOC: TocItem[] = [
   { name: 'What We Do' },

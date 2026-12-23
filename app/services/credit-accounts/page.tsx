@@ -7,7 +7,7 @@ import Content from './content.mdx';
 
 const service = SERVICES.find((s) => s.href === '/services/credit-accounts/')!;
 
-export const metadata: Metadata = listingMetadata(service.title, service.excerpt, service.href);
+export const metadata: Metadata = listingMetadata(service.title, service.metaDescription, service.href);
 
 export default function CreditAccountsPage() {
   return (

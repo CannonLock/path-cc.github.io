@@ -16,7 +16,7 @@ export const siteConfig = {
   name: 'Partnership to Advance Throughput Computing',
   shortName: 'PATh',
   description:
-    'PATh brings together the Center for High Throughput Computing and the Open Science Grid in order to advance the nation’s campuses and science communities through the use of distributed High Throughput Computing.',
+    'PATh brings together the Center for High Throughput Computing and the OSG Consortium to advance science through distributed High Throughput Computing.',
   locale: 'en_US',
   /** Set per deployment; the sitemap and robots.txt need it absolute. */
   url: `https://${process.env.HOSTNAME}`,

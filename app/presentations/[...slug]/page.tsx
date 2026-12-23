@@ -8,7 +8,6 @@ import {
   openGraphDefaults,
   pageTitle,
   shareImages,
-  summarize,
   twitterDefaults,
 } from '@chtc/web-components/content';
 import MarkdownContainer from '@/components/MarkdownContainer';
@@ -17,6 +16,7 @@ import { KeywordChips } from '@/components/PresentationCard';
 import { Heading, UnorderedList } from '@/components/Prose';
 import { getSitePresentation, getSitePresentations } from '@/utils/presentations';
 import { BODY_IMAGE_SIZES, CONTENT_IMAGE_STYLE, FALLBACK_IMAGE_SIZE } from '@/utils/images';
+import { metaDescription } from '@/utils/metadata';
 import { youtubeThumbnail } from '@/utils/youtube';
 import { PATH_SITE } from '@/site.config';
 
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     .filter(Boolean)
     .join(' at ');
   const description =
-    summarize(presentation.description) ?? (attribution || undefined);
+    metaDescription(presentation.description) ?? (attribution || undefined);
   // The recording's YouTube still is what the listing card shows, so it is
   // the natural link-preview image when the talk names no thumbnail.
   const images = shareImages(

@@ -6,7 +6,7 @@ import NrpView from './view';
 
 const service = SERVICES.find((s) => s.href === '/services/nrp/')!;
 
-export const metadata: Metadata = listingMetadata(service.title, service.excerpt, service.href);
+export const metadata: Metadata = listingMetadata(service.title, service.metaDescription, service.href);
 
 /**
  * The page's data as of the build. The browser fetches live data and falls

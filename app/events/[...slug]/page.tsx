@@ -14,6 +14,7 @@ import PostLayout from '@/components/PostLayout';
 import { eventHref, getSiteEvents } from '@/utils/events';
 import { CONTENT_IMAGE_STYLE } from '@/utils/images';
 import { getLegacyEvents } from '@/utils/legacyEvents';
+import { withMetaDescription } from '@/utils/metadata';
 import { PATH_SITE } from '@/site.config';
 
 type Params = { params: Promise<{ slug: string[] }> };
@@ -40,10 +41,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const event = await getEventBySlug(slug);
   if (!event) return { title: 'Event Not Found' };
-  return eventMetadata(event, {
-    path: eventHref(event),
-    site: PATH_SITE,
-  });
+  return withMetaDescription(
+    eventMetadata(event, {
+      path: eventHref(event),
+      site: PATH_SITE,
+    }),
+    event.excerpt
+  );
 }
 
 export default async function Page({ params }: Params) {

@@ -81,6 +81,17 @@ pnpm compare:migration                 # every legacy URL resolves to a page or 
 python3 scripts/audit-export.py out    # metadata, canonical and optimized-image audit of out/
 ```
 
+### Lighthouse scan
+
+[Unlighthouse](https://unlighthouse.dev) runs Lighthouse over the pages in the sitemap and shows the scores in the browser. Pages of the same kind, such as news articles, are sampled. Reports go to `.unlighthouse/`.
+
+```shell
+pnpm unlighthouse:live                 # scan https://path-cc.io
+
+npx serve out -l 4173                  # or serve a local build,
+pnpm unlighthouse:local                # and scan it from a second terminal
+```
+
 ## Redirects
 
 The site is a static export, so Next.js `redirects()` are not available. Instead, `scripts/generate-redirects.mjs` writes a small HTML page at each old URL that forwards the visitor (a meta refresh, plus a script that keeps the `#fragment`).

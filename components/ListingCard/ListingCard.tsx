@@ -83,11 +83,9 @@ export default function ListingCard({
         )}
         <Box sx={{ mt: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
           <Box>{date}</Box>
-          {/* The title links to the same page, so this copy is skipped by keyboard and screen readers. */}
-          <Box sx={{ flexShrink: 0 }}>
-            <ArrowLink href={href} tabIndex={-1} aria-hidden='true'>
-              Read more
-            </ArrowLink>
+          {/* The title's link covers the whole card, so this is only a visual cue. */}
+          <Box aria-hidden='true' sx={{ flexShrink: 0 }}>
+            <ArrowLink>Read more</ArrowLink>
           </Box>
         </Box>
       </Box>

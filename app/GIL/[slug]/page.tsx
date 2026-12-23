@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ContentPage from '@/components/ContentPage';
 import DocumentContent from '@/components/DocumentContent';
-import { plainText } from '@/utils/markdown';
-import { listingMetadata } from '@/utils/metadata';
+import { listingMetadata, metaDescription } from '@/utils/metadata';
 import { getGilDocument, getGilDocuments } from '../_lib/documents';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const document = getGilDocument(slug);
   if (!document) return {};
-  const description = plainText(document.excerpt) || `${document.title}: a PATh GIL report.`;
-  return listingMetadata(document.title, description.slice(0, 300), `/GIL/${slug}/`);
+  const description = metaDescription(document.excerpt) ?? `${document.title}: a PATh GIL report.`;
+  return listingMetadata(document.title, description, `/GIL/${slug}/`);
 }
 
 export default async function GilDocumentPage({ params }: Props) {

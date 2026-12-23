@@ -7,7 +7,7 @@ import { SERVICES } from './_data/services';
 
 export const metadata: Metadata = listingMetadata(
   'Services',
-  'The partnership delivers state-of-the-art technologies to campuses across the nation, enabling researchers and collaborations to use throughput computing to tackle a range of open science problems.',
+  'PATh services help campuses, researchers and collaborations across the nation use throughput computing to tackle open science problems.',
   '/services/'
 );
 

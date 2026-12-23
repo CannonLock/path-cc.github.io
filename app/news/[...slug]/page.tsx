@@ -4,7 +4,7 @@ import MarkdownContainer from '@/components/MarkdownContainer';
 import PostLayout from '@/components/PostLayout';
 import { articleHref, getSiteArticle, getSiteArticles } from '@/utils/articles';
 import { getAllNews, getLocalNewsPost } from '@/utils/localNews';
-import { offSiteCanonical } from '@/utils/metadata';
+import { offSiteCanonical, withMetaDescription } from '@/utils/metadata';
 import { PATH_SITE } from '@/site.config';
 
 /** Marks where a post lists the published user stories. */
@@ -19,14 +19,17 @@ type Params = { params: Promise<{ slug: string[] }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const slug = (await params).slug;
   const article = getLocalNewsPost(slug) ?? (await getSiteArticle(slug));
-  return articleMetadata(
-    { ...article, canonical_url: offSiteCanonical(article.canonical_url) },
-    {
-      // Explicit trailing slash: a dotted last segment would otherwise be
-      // treated as a file name and skip `trailingSlash`.
-      path: `/news/${slug.join('/')}/`,
-      site: PATH_SITE,
-    }
+  return withMetaDescription(
+    articleMetadata(
+      { ...article, canonical_url: offSiteCanonical(article.canonical_url) },
+      {
+        // Explicit trailing slash: a dotted last segment would otherwise be
+        // treated as a file name and skip `trailingSlash`.
+        path: `/news/${slug.join('/')}/`,
+        site: PATH_SITE,
+      }
+    ),
+    article.excerpt
   );
 }
 

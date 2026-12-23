@@ -322,7 +322,7 @@ export default async function Home() {
             </Typography>
             <ButtonRow>
               <Button variant='outlined' href='https://osg-htc.org/services/osdf.html'>
-                Learn More
+                About the OSDF
               </Button>
               <Button
                 variant='outlined'

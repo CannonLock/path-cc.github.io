@@ -8,7 +8,7 @@ import Content from './content.mdx';
 
 const service = SERVICES.find((s) => s.href === '/services/research-computing/')!;
 
-const base = listingMetadata(service.title, service.excerpt, service.href);
+const base = listingMetadata(service.title, service.metaDescription, service.href);
 
 /** The OSG site carries the primary copy of this page. */
 export const metadata: Metadata = {

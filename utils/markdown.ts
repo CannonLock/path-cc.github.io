@@ -1,11 +1,23 @@
-/** Markdown reduced to its words: links keep their text; images, emphasis markers and HTML tags are dropped. */
+const ENTITIES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…',
+};
+
+/**
+ * Markdown reduced to its words: links keep their text, HTML entities become
+ * characters, and images, emphasis markers and HTML tags are dropped. The
+ * asterisk of the NSF's CC* program stays.
+ */
 export function plainText(markdown: string | undefined): string {
   if (!markdown) return '';
   return markdown
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/<[^>]+>/g, '')
-    .replace(/(\*\*|__|\*|`)/g, '')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&([a-z]+);/g, (entity, name) => ENTITIES[name] ?? entity)
+    .replace(/__|`|(?<!\bCC)\*/g, '')
+    .replace(/(?<!\w)_(.+?)_(?!\w)/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }

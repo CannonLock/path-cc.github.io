@@ -14,7 +14,7 @@ const { data, content } = matter(
 
 export const metadata = listingMetadata(
   data.title.trim(),
-  data.excerpt.trim(),
+  'How PATh technologies and services let researchers use computing capacity from around the world through a single interface, from their own home directory.',
   '/Submit-Locally-Run-Globally'
 );
 

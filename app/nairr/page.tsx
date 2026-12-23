@@ -8,7 +8,7 @@ import { listingMetadata } from '@/utils/metadata';
 
 export const metadata: Metadata = listingMetadata(
   'NAIRR Service Provider for AI Workloads',
-  'The Partnership to Advance Throughput Computing (PATh) project is a service provider for the National Artificial Intelligence Research (NAIRR) pilot project, providing allocatable services to support the entire life cycle of AI workloads. PATh addresses researcher needs by providing computational resources needed to access, run, and test AI-related infrastructure.',
+  'PATh is a service provider for the NAIRR Pilot, with computing capacity and services that support researchers through the whole life cycle of AI workloads.',
   '/nairr/'
 );
 
@@ -49,11 +49,7 @@ export default function NairrPage() {
         <Paragraph>
           PATh services are designed to address throughput-oriented workloads that consist of ensembles of
           jobs (such as hyperparameter optimization workloads). The ensembles are managed by a network of
-          Access Points (
-          <Link href='https://osg-htc.org/services/access-point'>
-            https://osg-htc.org/services/access-point
-          </Link>
-          ) and can connect to capacity at:
+          <Link href='https://osg-htc.org/services/access-point'>Access Points</Link> and can connect to capacity at:
         </Paragraph>
         <UnorderedList>
           <li>

@@ -5,6 +5,7 @@ import {
   shareImages,
   twitterDefaults,
 } from '@chtc/web-components/content';
+import { plainText } from '@/utils/markdown';
 import { PATH_SITE } from '@/site.config';
 
 /**
@@ -57,4 +58,46 @@ export function offSiteCanonical(raw: string | undefined): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** Search results cut descriptions off at about this many characters. */
+const DESCRIPTION_LIMIT = 160;
+/** Whole sentences shorter than this say too little, so the text is cut mid-sentence instead. */
+const SENTENCES_MINIMUM = 70;
+/** A full stop after one of these, or after an initial, does not end a sentence. */
+const ABBREVIATION = /(?:\b(?:[A-Z]|Dr|Prof|Mr|Ms|Mrs|St|vs|etc|No|Inc)|\b[a-z]\.[a-z])\.$/;
+
+/**
+ * Markdown as a page description that search results show in full: as many
+ * whole sentences as fit, or else the words that fit and an ellipsis.
+ */
+export function metaDescription(markdown: string | undefined): string | undefined {
+  const text = plainText(markdown);
+  if (!text) return undefined;
+  if (text.length <= DESCRIPTION_LIMIT) return text;
+
+  let sentences = '';
+  for (const end of text.matchAll(/[.!?][”"’')]*(?=\s)/g)) {
+    const candidate = text.slice(0, end.index + end[0].length);
+    if (candidate.length > DESCRIPTION_LIMIT) break;
+    if (!ABBREVIATION.test(candidate)) sentences = candidate;
+  }
+  if (sentences.length >= SENTENCES_MINIMUM) return sentences;
+
+  const cut = text.slice(0, DESCRIPTION_LIMIT);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–—-]+$/, '')}…`;
+}
+
+/**
+ * Page metadata with its description, and the copies link previews use, taken
+ * from `markdown`, or shortened from its own when there is none.
+ */
+export function withMetaDescription(metadata: Metadata, markdown?: string): Metadata {
+  const description = metaDescription(markdown?.trim() || metadata.description || undefined);
+  return {
+    ...metadata,
+    description,
+    openGraph: { ...metadata.openGraph, description },
+    twitter: { ...metadata.twitter, description },
+  };
 }

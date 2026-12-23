@@ -9,11 +9,13 @@ type ArrowLinkProps = Omit<LinkProps, 'underline' | 'sx'> & {
 
 /**
  * The "Read more" link at the foot of a card. Its arrow has the class
- * `arrow-link-icon`, which `LinkCard` moves when hovered.
+ * `arrow-link-icon`, which `LinkCard` moves when hovered. Without an `href`
+ * it is plain text that looks the same.
  */
 export default function ArrowLink({ children, stretched = false, ...props }: ArrowLinkProps) {
   return (
     <Link
+      {...(!props.href && { component: 'span' })}
       {...props}
       underline='none'
       sx={{
